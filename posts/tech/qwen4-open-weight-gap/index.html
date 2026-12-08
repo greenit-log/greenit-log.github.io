@@ -1,0 +1,526 @@
+<!DOCTYPE html><html lang="ko"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Qwen4 출시로 본 오픈 웨이트 모델과 프론티어 모델의 격차 | 그리닛</title><meta name="description" content="Qwen4 라인업과 Qwen4-35B-A3B의 구조, 오픈 웨이트 모델이 비공개 모델보다 몇 달 뒤처져 있는지, 점수·가격·라이선스·로컬 실행 조건을 1차 자료로 정리했다."><link rel="canonical" href="https://greenit-log.github.io/posts/tech/qwen4-open-weight-gap/"><meta property="og:type" content="article"><meta property="og:site_name" content="그리닛"><meta property="og:title" content="Qwen4 출시로 본 오픈 웨이트 모델과 프론티어 모델의 격차"><meta property="og:description" content="Qwen4 라인업과 Qwen4-35B-A3B의 구조, 오픈 웨이트 모델이 비공개 모델보다 몇 달 뒤처져 있는지, 점수·가격·라이선스·로컬 실행 조건을 1차 자료로 정리했다."><meta property="og:url" content="https://greenit-log.github.io/posts/tech/qwen4-open-weight-gap/"><meta property="og:image" content="https://greenit-log.github.io/og/tech/qwen4-open-weight-gap.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ko_KR"><meta property="article:published_time" content="2026-12-07T00:00:00.000Z"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Qwen4 출시로 본 오픈 웨이트 모델과 프론티어 모델의 격차"><meta name="twitter:description" content="Qwen4 라인업과 Qwen4-35B-A3B의 구조, 오픈 웨이트 모델이 비공개 모델보다 몇 달 뒤처져 있는지, 점수·가격·라이선스·로컬 실행 조건을 1차 자료로 정리했다."><meta name="twitter:image" content="https://greenit-log.github.io/og/tech/qwen4-open-weight-gap.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="그리닛" href="/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Qwen4 출시로 본 오픈 웨이트 모델과 프론티어 모델의 격차","description":"Qwen4 라인업과 Qwen4-35B-A3B의 구조, 오픈 웨이트 모델이 비공개 모델보다 몇 달 뒤처져 있는지, 점수·가격·라이선스·로컬 실행 조건을 1차 자료로 정리했다.","datePublished":"2026-12-07T00:00:00.000Z","dateModified":"2026-12-07T00:00:00.000Z","author":{"@type":"Person","name":"그리닛"},"inLanguage":"ko","image":"https://greenit-log.github.io/og/tech/qwen4-open-weight-gap.png","mainEntityOfPage":"https://greenit-log.github.io/posts/tech/qwen4-open-weight-gap/","keywords":"Qwen4, 오픈웨이트, LLM, 로컬LLM, ArtificialAnalysis, 라이선스"}</script><script>
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/_astro/about.Pekefbfo.css">
+<link rel="stylesheet" href="/_astro/_id_.JJjwF1LA.css">
+<style>.item[data-astro-cid-cgmceoa6]{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center}.has-thumb[data-astro-cid-cgmceoa6]{grid-template-columns:minmax(0,1fr) 228px}.chips[data-astro-cid-cgmceoa6]{display:flex;gap:8px;flex-wrap:wrap}.draft[data-astro-cid-cgmceoa6]{background:var(--warn-bg);color:var(--warn-fg)}.title[data-astro-cid-cgmceoa6]{margin:14px 0 0;font-size:20px;line-height:1.5;font-weight:700;letter-spacing:-.02em;color:var(--grey800)}.desc[data-astro-cid-cgmceoa6]{margin:8px 0 0;font-size:16px;line-height:1.7;color:var(--grey600);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.item[data-astro-cid-cgmceoa6]:hover .title[data-astro-cid-cgmceoa6]{color:var(--grey900);text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:5px}.thumb[data-astro-cid-cgmceoa6]{aspect-ratio:228 / 128;border-radius:12px;overflow:hidden;background:var(--grey100)}.thumb[data-astro-cid-cgmceoa6] img{width:100%;height:100%;object-fit:cover}.thumb[data-astro-cid-cgmceoa6].portrait img{object-fit:contain}@media(max-width:640px){.has-thumb[data-astro-cid-cgmceoa6]{grid-template-columns:minmax(0,1fr) 96px;gap:16px;align-items:start}.thumb[data-astro-cid-cgmceoa6]{aspect-ratio:1;margin-top:38px}.title[data-astro-cid-cgmceoa6]{font-size:18px}.desc[data-astro-cid-cgmceoa6]{font-size:15px}}
+</style></head> <body> <div class="progress" aria-hidden="true" data-astro-cid-mu6cnre2><span data-astro-cid-mu6cnre2></span></div> <script type="module">const r=document.querySelector(".progress span"),s=document.querySelector("[data-article]");if(r&&s){const t=()=>{const e=s.offsetTop,a=e+s.offsetHeight-innerHeight,n=Math.min(1,Math.max(0,(scrollY-e)/Math.max(1,a-e)));r.style.transform=`scaleX(${n})`};addEventListener("scroll",t,{passive:!0}),addEventListener("resize",t),t()}</script>  <header class="header" data-astro-cid-3ef6ksr2> <div class="container inner" data-astro-cid-3ef6ksr2> <a href="/" class="logo" aria-label="홈으로" data-astro-cid-3ef6ksr2> <span class="mark" aria-hidden="true" data-astro-cid-3ef6ksr2></span> 그리닛 </a> <nav class="nav" aria-label="카테고리" data-astro-cid-3ef6ksr2> <a href="/category/tech/" class="nav-link active" data-astro-cid-3ef6ksr2>기술</a><a href="/category/planning/" class="nav-link" data-astro-cid-3ef6ksr2>기획</a><a href="/category/marketing/" class="nav-link" data-astro-cid-3ef6ksr2>마케팅</a><a href="/category/reading/" class="nav-link" data-astro-cid-3ef6ksr2>독서</a> </nav> <div class="actions" data-astro-cid-3ef6ksr2> <a href="/about/" class="btn primary" data-astro-cid-3ef6ksr2>소개</a> <a href="/en/" class="lang-btn" hreflang="en" aria-label="English로 보기" title="English로 보기" data-astro-cid-3ef6ksr2>EN</a> <button class="icon-btn theme-btn" type="button" aria-label="다크 모드 전환" title="다크 모드 전환" data-astro-cid-3ef6ksr2> <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" data-astro-cid-3ef6ksr2><circle cx="12" cy="12" r="4" data-astro-cid-3ef6ksr2></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" data-astro-cid-3ef6ksr2></path></svg> <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" data-astro-cid-3ef6ksr2><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" data-astro-cid-3ef6ksr2></path></svg> </button> <a href="/search/" class="icon-btn" aria-label="검색" data-astro-cid-3ef6ksr2> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" data-astro-cid-3ef6ksr2><circle cx="11" cy="11" r="7" data-astro-cid-3ef6ksr2></circle><path d="m20 20-3.5-3.5" data-astro-cid-3ef6ksr2></path></svg> </a> <button class="icon-btn menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu" data-astro-cid-3ef6ksr2> <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" data-astro-cid-3ef6ksr2><path d="M4 7h16M4 12h16M4 17h16" data-astro-cid-3ef6ksr2></path></svg> </button> </div> </div> <nav id="mobile-menu" class="mobile-menu" aria-label="모바일 메뉴" hidden data-astro-cid-3ef6ksr2> <div class="container" data-astro-cid-3ef6ksr2> <a href="/category/tech/" data-astro-cid-3ef6ksr2>기술</a><a href="/category/planning/" data-astro-cid-3ef6ksr2>기획</a><a href="/category/marketing/" data-astro-cid-3ef6ksr2>마케팅</a><a href="/category/reading/" data-astro-cid-3ef6ksr2>독서</a> <a href="/about/" data-astro-cid-3ef6ksr2>소개</a> <a href="/en/" hreflang="en" class="lang-row" data-astro-cid-3ef6ksr2>English</a> </div> </nav> </header> <script type="module">const d=document.querySelector(".theme-btn");d?.addEventListener("click",()=>{const e=document.documentElement,t=(e.dataset.theme??(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark"?"light":"dark";e.dataset.theme=t;try{localStorage.setItem("theme",t)}catch{}window.dispatchEvent(new CustomEvent("themechange",{detail:t}))});const n=document.querySelector(".menu-btn"),c=document.getElementById("mobile-menu");n?.addEventListener("click",()=>{const e=n.getAttribute("aria-expanded")==="true";n.setAttribute("aria-expanded",String(!e)),c&&(c.hidden=e)});</script>  <main>   <article class="container article" data-article data-astro-cid-mlqvxohi> <div class="side-toc" data-astro-cid-mlqvxohi><div class="sticky" data-astro-cid-mlqvxohi><nav class="toc side" aria-label="목차" data-astro-cid-6t6zfk7k><p class="label" data-astro-cid-6t6zfk7k>목차</p><ul data-astro-cid-6t6zfk7k><li class="d2" data-astro-cid-6t6zfk7k><a href="#1-qwen4-라인업-정리" data-toc="1-qwen4-라인업-정리" data-astro-cid-6t6zfk7k>1. Qwen4 라인업 정리</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#2-qwen4-35b-a3b-구조-읽기" data-toc="2-qwen4-35b-a3b-구조-읽기" data-astro-cid-6t6zfk7k>2. Qwen4-35B-A3B 구조 읽기</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#21-35b라는-이름과-실제-크기" data-toc="21-35b라는-이름과-실제-크기" data-astro-cid-6t6zfk7k>2.1 “35B”라는 이름과 실제 크기</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#22-층-구성-gated-deltanet-3층--sparse-attention-1층" data-toc="22-층-구성-gated-deltanet-3층--sparse-attention-1층" data-astro-cid-6t6zfk7k>2.2 층 구성: Gated DeltaNet 3층 + Sparse Attention 1층</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#23-moe-256명-중-8명--1명" data-toc="23-moe-256명-중-8명--1명" data-astro-cid-6t6zfk7k>2.3 MoE: 256명 중 8명 + 1명</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#24-n-gram-임베딩ple과-mtp" data-toc="24-n-gram-임베딩ple과-mtp" data-astro-cid-6t6zfk7k>2.4 n-gram 임베딩(PLE)과 MTP</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#25-공식-벤치마크를-읽을-때-주의할-점" data-toc="25-공식-벤치마크를-읽을-때-주의할-점" data-astro-cid-6t6zfk7k>2.5 공식 벤치마크를 읽을 때 주의할 점</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#3-오픈-웨이트는-몇-달-뒤처져-있나" data-toc="3-오픈-웨이트는-몇-달-뒤처져-있나" data-astro-cid-6t6zfk7k>3. 오픈 웨이트는 몇 달 뒤처져 있나</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#31-raschka의-측정-방법" data-toc="31-raschka의-측정-방법" data-astro-cid-6t6zfk7k>3.1 Raschka의 측정 방법</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#32-결과-출시-시점에-26개월" data-toc="32-결과-출시-시점에-26개월" data-astro-cid-6t6zfk7k>3.2 결과: 출시 시점에 2~6개월</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#33-다른-추정치" data-toc="33-다른-추정치" data-astro-cid-6t6zfk7k>3.3 다른 추정치</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#4-점수와-가격-같이-보기" data-toc="4-점수와-가격-같이-보기" data-astro-cid-6t6zfk7k>4. 점수와 가격 같이 보기</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#41-intelligence-index-v502가-재는-것" data-toc="41-intelligence-index-v502가-재는-것" data-astro-cid-6t6zfk7k>4.1 Intelligence Index v5.0.2가 재는 것</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#42-점수-비공개-1위-65-오픈-웨이트-1위-47" data-toc="42-점수-비공개-1위-65-오픈-웨이트-1위-47" data-astro-cid-6t6zfk7k>4.2 점수: 비공개 1위 65, 오픈 웨이트 1위 47</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#43-가격-출력-100만-토큰당-40-vs-036" data-toc="43-가격-출력-100만-토큰당-40-vs-036" data-astro-cid-6t6zfk7k>4.3 가격: 출력 100만 토큰당 $40 vs $0.36</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#44-두-축을-같이-놓으면" data-toc="44-두-축을-같이-놓으면" data-astro-cid-6t6zfk7k>4.4 두 축을 같이 놓으면</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#5-라이선스에서-확인할-것" data-toc="5-라이선스에서-확인할-것" data-astro-cid-6t6zfk7k>5. 라이선스에서 확인할 것</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#6-맥에서-qwen4-35b-a3b-돌려-보기" data-toc="6-맥에서-qwen4-35b-a3b-돌려-보기" data-astro-cid-6t6zfk7k>6. 맥에서 Qwen4-35B-A3B 돌려 보기</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#61-필요한-메모리" data-toc="61-필요한-메모리" data-astro-cid-6t6zfk7k>6.1 필요한 메모리</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#62-실행-명령" data-toc="62-실행-명령" data-astro-cid-6t6zfk7k>6.2 실행 명령</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#63-비교-오픈-웨이트-1위를-직접-돌리려면" data-toc="63-비교-오픈-웨이트-1위를-직접-돌리려면" data-astro-cid-6t6zfk7k>6.3 비교: 오픈 웨이트 1위를 직접 돌리려면</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#7-격차는-줄고-있나-세-가지-시각" data-toc="7-격차는-줄고-있나-세-가지-시각" data-astro-cid-6t6zfk7k>7. 격차는 줄고 있나: 세 가지 시각</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#8-개발자로서-드는-생각" data-toc="8-개발자로서-드는-생각" data-astro-cid-6t6zfk7k>8. 개발자로서 드는 생각</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#더-읽을-거리" data-toc="더-읽을-거리" data-astro-cid-6t6zfk7k>더 읽을 거리</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#출처" data-toc="출처" data-astro-cid-6t6zfk7k>출처</a></li></ul></nav><script type="module">const c=[...document.querySelectorAll(".toc.side a[data-toc]")],s=c.map(t=>document.getElementById(t.dataset.toc??"")).filter(t=>!!t),o=()=>{let t="";for(const e of s)e.getBoundingClientRect().top<120&&(t=e.id);c.forEach(e=>e.classList.toggle("active",e.dataset.toc===t))};s.length&&(addEventListener("scroll",o,{passive:!0}),o());</script></div></div> <header class="head" data-astro-cid-mlqvxohi> <h1 class="title" data-astro-cid-mlqvxohi>Qwen4 출시로 본 오픈 웨이트 모델과 프론티어 모델의 격차</h1> <div class="chips" data-astro-cid-mlqvxohi> <a href="/category/tech/" class="chip accent" data-astro-cid-mlqvxohi>기술</a> <a href="/tags/Qwen4/" class="chip" data-astro-cid-mlqvxohi>#Qwen4</a><a href="/tags/오픈웨이트/" class="chip" data-astro-cid-mlqvxohi>#오픈웨이트</a><a href="/tags/LLM/" class="chip" data-astro-cid-mlqvxohi>#LLM</a><a href="/tags/로컬LLM/" class="chip" data-astro-cid-mlqvxohi>#로컬LLM</a><a href="/tags/ArtificialAnalysis/" class="chip" data-astro-cid-mlqvxohi>#ArtificialAnalysis</a><a href="/tags/라이선스/" class="chip" data-astro-cid-mlqvxohi>#라이선스</a> </div> <div class="author" data-astro-cid-mlqvxohi> <p class="name" data-astro-cid-mlqvxohi>그리닛</p> <p class="date" data-astro-cid-mlqvxohi> <time datetime="2026-12-07T00:00:00.000Z" data-astro-cid-mlqvxohi>2026년 12월 7일</time>   · 24분 읽기 </p> </div> </header> <div class="cover" data-astro-cid-mlqvxohi><img src="/_astro/chart-score-price.ClTGrp1y_Z1fcYP7.webp" srcset="/_astro/chart-score-price.ClTGrp1y_2jIu8m.webp 700w, /_astro/chart-score-price.ClTGrp1y_1ujPYU.webp 1400w" alt="Qwen4 출시로 본 오픈 웨이트 모델과 프론티어 모델의 격차" sizes="(max-width: 768px) 100vw, 700px" data-astro-cid-mlqvxohi="true" loading="lazy" decoding="async" fetchpriority="auto" width="2400" height="1640"></div>   <div class="inline-toc" data-astro-cid-mlqvxohi><details class="toc inline" data-astro-cid-6t6zfk7k><summary data-astro-cid-6t6zfk7k>목차 <span data-astro-cid-6t6zfk7k>10개 항목</span></summary><ul data-astro-cid-6t6zfk7k><li class="d2" data-astro-cid-6t6zfk7k><a href="#1-qwen4-라인업-정리" data-astro-cid-6t6zfk7k>1. Qwen4 라인업 정리</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#2-qwen4-35b-a3b-구조-읽기" data-astro-cid-6t6zfk7k>2. Qwen4-35B-A3B 구조 읽기</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#21-35b라는-이름과-실제-크기" data-astro-cid-6t6zfk7k>2.1 “35B”라는 이름과 실제 크기</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#22-층-구성-gated-deltanet-3층--sparse-attention-1층" data-astro-cid-6t6zfk7k>2.2 층 구성: Gated DeltaNet 3층 + Sparse Attention 1층</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#23-moe-256명-중-8명--1명" data-astro-cid-6t6zfk7k>2.3 MoE: 256명 중 8명 + 1명</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#24-n-gram-임베딩ple과-mtp" data-astro-cid-6t6zfk7k>2.4 n-gram 임베딩(PLE)과 MTP</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#25-공식-벤치마크를-읽을-때-주의할-점" data-astro-cid-6t6zfk7k>2.5 공식 벤치마크를 읽을 때 주의할 점</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#3-오픈-웨이트는-몇-달-뒤처져-있나" data-astro-cid-6t6zfk7k>3. 오픈 웨이트는 몇 달 뒤처져 있나</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#31-raschka의-측정-방법" data-astro-cid-6t6zfk7k>3.1 Raschka의 측정 방법</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#32-결과-출시-시점에-26개월" data-astro-cid-6t6zfk7k>3.2 결과: 출시 시점에 2~6개월</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#33-다른-추정치" data-astro-cid-6t6zfk7k>3.3 다른 추정치</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#4-점수와-가격-같이-보기" data-astro-cid-6t6zfk7k>4. 점수와 가격 같이 보기</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#41-intelligence-index-v502가-재는-것" data-astro-cid-6t6zfk7k>4.1 Intelligence Index v5.0.2가 재는 것</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#42-점수-비공개-1위-65-오픈-웨이트-1위-47" data-astro-cid-6t6zfk7k>4.2 점수: 비공개 1위 65, 오픈 웨이트 1위 47</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#43-가격-출력-100만-토큰당-40-vs-036" data-astro-cid-6t6zfk7k>4.3 가격: 출력 100만 토큰당 $40 vs $0.36</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#44-두-축을-같이-놓으면" data-astro-cid-6t6zfk7k>4.4 두 축을 같이 놓으면</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#5-라이선스에서-확인할-것" data-astro-cid-6t6zfk7k>5. 라이선스에서 확인할 것</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#6-맥에서-qwen4-35b-a3b-돌려-보기" data-astro-cid-6t6zfk7k>6. 맥에서 Qwen4-35B-A3B 돌려 보기</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#61-필요한-메모리" data-astro-cid-6t6zfk7k>6.1 필요한 메모리</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#62-실행-명령" data-astro-cid-6t6zfk7k>6.2 실행 명령</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#63-비교-오픈-웨이트-1위를-직접-돌리려면" data-astro-cid-6t6zfk7k>6.3 비교: 오픈 웨이트 1위를 직접 돌리려면</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#7-격차는-줄고-있나-세-가지-시각" data-astro-cid-6t6zfk7k>7. 격차는 줄고 있나: 세 가지 시각</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#8-개발자로서-드는-생각" data-astro-cid-6t6zfk7k>8. 개발자로서 드는 생각</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#더-읽을-거리" data-astro-cid-6t6zfk7k>더 읽을 거리</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#출처" data-astro-cid-6t6zfk7k>출처</a></li></ul></details></div> <div class="prose" data-astro-cid-mlqvxohi> <p>알리바바가 Qwen4를 공개했다.
+그런데 Qwen4 중 가장 성능이 높은 모델은 내려받을 수 없다.</p>
+<p>같은 주에 Sebastian Raschka는 “오픈 웨이트 모델은 얼마나 뒤처져 있는가”라는 짧은 분석을 올렸다<sup><a href="#user-content-fn-raschka-gap" id="user-content-fnref-raschka-gap" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup>.
+두 소식을 같이 놓으면 질문이 하나로 모인다.</p>
+<p><strong>지금 오픈 웨이트 모델을 고른다는 건, 무엇을 얻고 무엇을 포기하는 선택인가.</strong></p>
+<p>이 글은 그 질문에 답하기 위해 다섯 가지를 차례로 본다.
+Qwen4 라인업, Qwen4-35B-A3B의 구조, 격차의 크기, 점수와 가격, 라이선스와 실행 조건이다.
+숫자는 모두 2026년 12월 7일에 1차 자료(공식 발표, 모델 카드, 공식 가격표, Artificial Analysis 원 페이지)에서 확인했다.</p>
+<h2 id="1-qwen4-라인업-정리">1. Qwen4 라인업 정리</h2>
+<figure class="figure"><img alt="Alibaba Cloud의 Qwen4-Max 발표 보도자료" title="Alibaba Cloud 보도자료 화면 (2026.11.16) · 출처: alibabacloud.com" loading="lazy" decoding="async" fetchpriority="auto" width="1880" height="560" src="/_astro/alibaba-press.D-AYXMa2_Z26Qn5A.webp" ><figcaption>Alibaba Cloud 보도자료 화면 (2026.11.16) · 출처: alibabacloud.com</figcaption></figure>
+<p>Qwen4는 두 단계로 나왔다.</p>
+<p>먼저 11월 16일 플래그십 <strong>Qwen4-Max</strong>가 나왔다<sup><a href="#user-content-fn-qwen-max" id="user-content-fnref-qwen-max" data-footnote-ref="" aria-describedby="footnote-label">2</a></sup>.
+총 2.4조(2.4T) 파라미터, 100만 토큰 컨텍스트, 이미지 입력을 지원한다.
+보도자료는 “Available now on QwenCloud via the Token Plan and API”라고 적었다.
+가중치를 공개한다는 말은 없다.</p>
+<p>그리고 12월 3~4일, 오픈 웨이트 모델 <strong>Qwen4-35B-A3B</strong>가 Hugging Face에 올라왔다<sup><a href="#user-content-fn-qwen-card" id="user-content-fnref-qwen-card" data-footnote-ref="" aria-describedby="footnote-label">3</a></sup><sup><a href="#user-content-fn-hf-blog" id="user-content-fnref-hf-blog" data-footnote-ref="" aria-describedby="footnote-label">4</a></sup>.
+라이선스는 Apache-2.0이다.</p>
+<table>
+<thead>
+<tr>
+<th>모델</th>
+<th>공개</th>
+<th>규모</th>
+<th>가중치</th>
+<th>API 가격 (100만 토큰, 입력/출력)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen4-Max</td>
+<td>2026.11.16</td>
+<td>총 2.4T</td>
+<td>비공개 (API 전용)</td>
+<td>$1.5 / $4.5</td>
+</tr>
+<tr>
+<td>Qwen4-35B-A3B</td>
+<td>2026.12.3~4</td>
+<td>총 35B, 활성 3B (+ n-gram 20B, MTP 2B)</td>
+<td>공개, Apache-2.0</td>
+<td>$0.06 / $0.36</td>
+</tr>
+</tbody>
+</table>
+<p>27B, Plus, Flash 같은 다른 크기는 아직 나오지 않았다.
+보도자료는 “Open-weight, smaller-scale models from the Qwen4 series will soon be released”라고 예고했다.
+Hugging Face transformers 문서의 예제에도 <code>Qwen/Qwen4-27B</code>라는 이름이 있다<sup><a href="#user-content-fn-transformers-doc" id="user-content-fnref-transformers-doc" data-footnote-ref="" aria-describedby="footnote-label">5</a></sup>.
+커뮤니티 일부에서 “27B 공개가 취소됐다”는 말이 돌았지만, 이를 뒷받침하는 1차 자료는 찾지 못했다.</p>
+<p><strong>정리하면, Qwen의 가장 좋은 모델은 이제 API로만 쓸 수 있고, 내려받을 수 있는 건 한 단계 작은 모델이다.</strong>
+“중국 모델은 오픈 웨이트”라는 인상과 달리, 최상위 모델은 비공개로 두는 경우가 많다.
+같은 시기 나온 Z.AI의 GLM-5.4도 가중치를 공개하지 않았다<sup><a href="#user-content-fn-aa-glm54" id="user-content-fnref-aa-glm54" data-footnote-ref="" aria-describedby="footnote-label">6</a></sup>.</p>
+<h2 id="2-qwen4-35b-a3b-구조-읽기">2. Qwen4-35B-A3B 구조 읽기</h2>
+<figure class="figure"><img alt="Hugging Face의 Qwen4-35B-A3B 모델 카드" title="Qwen4-35B-A3B 모델 카드 화면. 라이선스 apache-2.0, Safetensors 기준 57B params로 표시된다 · 출처: huggingface.co" loading="lazy" decoding="async" fetchpriority="auto" width="2200" height="1000" src="/_astro/hf-card.Br4FGmv7_XPEvO.webp" ><figcaption>Qwen4-35B-A3B 모델 카드 화면. 라이선스 apache-2.0, Safetensors 기준 57B params로 표시된다 · 출처: huggingface.co</figcaption></figure>
+<h3 id="21-35b라는-이름과-실제-크기">2.1 “35B”라는 이름과 실제 크기</h3>
+<p>모델 카드는 크기를 이렇게 적는다.</p>
+<blockquote>
+<p>Number of Parameters: 35B with 3B activated, plus 20B n-gram embedding and 2B MTP</p>
+</blockquote>
+<p>이름의 35B는 본체만 센 숫자다.
+여기에 n-gram 임베딩 표 20B와 MTP 2B가 붙어서, 실제로 내려받는 가중치는 약 57B다.
+Raschka도 “35B may be a bit misleading”이라고 짚었다<sup><a href="#user-content-fn-raschka-qwen4" id="user-content-fnref-raschka-qwen4" data-footnote-ref="" aria-describedby="footnote-label">7</a></sup>.</p>
+<p>메모리를 계산할 때 이 차이가 중요하다. 이건 6장에서 다시 본다.</p>
+<h3 id="22-층-구성-gated-deltanet-3층--sparse-attention-1층">2.2 층 구성: Gated DeltaNet 3층 + Sparse Attention 1층</h3>
+<p>텍스트 디코더는 40층이다.
+<strong>같은 4층 묶음을 10번 반복</strong>하는데, 앞의 3층은 Gated DeltaNet, 마지막 1층은 Qwen Sparse Attention(QSA)이다<sup><a href="#user-content-fn-hf-blog" id="user-content-fnref-hf-blog-2" data-footnote-ref="" aria-describedby="footnote-label">4</a></sup>.</p>
+<div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.7imk6.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#24292e;--1:#e1e4e8">[Gated DeltaNet → MoE] ×3</span></div></div><div class="ec-line"><div class="code"><span style="--0:#24292e;--1:#e1e4e8">[Qwen Sparse Attention → MoE] ×1</span></div></div><div class="ec-line"><div class="code"><span style="--0:#24292e;--1:#e1e4e8">──────────────── 위 4층을 10번 반복 = 40층</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="[Gated DeltaNet → MoE] ×3[Qwen Sparse Attention → MoE] ×1──────────────── 위 4층을 10번 반복 = 40층"><div></div></button></div></figure></div>
+<ul>
+<li><strong>Gated DeltaNet</strong>: 토큰을 읽을 때마다 고정 크기 메모리를 갱신하는 선형 어텐션 계열이다. 컨텍스트가 길어져도 캐시가 크게 늘지 않는다.</li>
+<li><strong>QSA</strong>: 현재 토큰이 과거의 개별 토큰을 다시 볼 수 있게 한다. 토큰을 4개씩 묶고, 쿼리 하나가 최대 512묶음(약 2,048토큰)을 본다.</li>
+</ul>
+<p>Raschka에 따르면 이전 세대 Qwen3.6-35B-A3B도 40층 중 30층이 Gated DeltaNet이었고, 나머지 10층이 full attention에서 QSA로 바뀐 것이 핵심 변화다<sup><a href="#user-content-fn-raschka-qwen4" id="user-content-fnref-raschka-qwen4-2" data-footnote-ref="" aria-describedby="footnote-label">7</a></sup>.
+100만 토큰 컨텍스트를 감당하는 방법이 “모든 토큰을 다 본다”가 아니라 “대부분은 요약된 메모리로, 일부만 골라서 본다”로 정리된 셈이다.</p>
+<h3 id="23-moe-256명-중-8명--1명">2.3 MoE: 256명 중 8명 + 1명</h3>
+<p>각 층의 MoE는 전문가 256개 중 토큰마다 8개를 고르고, 공유 전문가 1개를 항상 쓴다<sup><a href="#user-content-fn-qwen-card" id="user-content-fnref-qwen-card-2" data-footnote-ref="" aria-describedby="footnote-label">3</a></sup>.
+그래서 총 35B 중 토큰 하나를 처리할 때 실제로 계산에 쓰이는 건 약 3B다.
+Hugging Face 블로그는 활성 파라미터를 “about 3.8B”로 적었다. 무엇을 포함해 셌느냐의 차이로 보인다.</p>
+<h3 id="24-n-gram-임베딩ple과-mtp">2.4 n-gram 임베딩(PLE)과 MTP</h3>
+<p>두 번째 디코더 층에는 <strong>PLE(Per-Layer N-gram Embedding)</strong> 라는 큰 표가 붙어 있다.
+Hugging Face 블로그 기준 20.5B 파라미터이고, 토큰마다 이 표에서 16행만 읽는다<sup><a href="#user-content-fn-hf-blog" id="user-content-fnref-hf-blog-3" data-footnote-ref="" aria-describedby="footnote-label">4</a></sup>.</p>
+<p>계산이 아니라 표 조회이기 때문에, 이 표를 메모리 대신 SSD에 두는 방법이 바로 나왔다.
+Raschka가 llama.cpp의 <code>--lazy-mode on</code>으로 표를 SSD에 두고 재 보니, 최대 RAM 사용량이 약 10.9GiB 줄고 생성 속도는 3.5~5% 느려졌다<sup><a href="#user-content-fn-raschka-qwen4" id="user-content-fnref-raschka-qwen4-3" data-footnote-ref="" aria-describedby="footnote-label">7</a></sup>.</p>
+<p><strong>MTP(Multi-Token Prediction)</strong> 는 다음 토큰 여러 개를 미리 추측하는 1개 층이다.
+추측을 본 모델이 검증하는 speculative decoding에 쓰인다.
+Hugging Face 블로그는 Apple Silicon M5에서 4비트 양자화, 초안 3토큰 설정으로 생성 속도가 22% 올랐다고 적었다<sup><a href="#user-content-fn-hf-blog" id="user-content-fnref-hf-blog-4" data-footnote-ref="" aria-describedby="footnote-label">4</a></sup>.</p>
+<h3 id="25-공식-벤치마크를-읽을-때-주의할-점">2.5 공식 벤치마크를 읽을 때 주의할 점</h3>
+<figure class="figure"><img alt="Qwen4-35B-A3B 공식 벤치마크 차트" title="Qwen4-35B-A3B 모델 카드의 공식 벤치마크 차트 · 출처: Qwen (Hugging Face 모델 카드)" loading="lazy" decoding="async" fetchpriority="auto" width="2000" height="1333" src="/_astro/qwen-benchmark.CovKxmBJ_2esouM.webp" ><figcaption>Qwen4-35B-A3B 모델 카드의 공식 벤치마크 차트 · 출처: Qwen (Hugging Face 모델 카드)</figcaption></figure>
+<p>공식 차트의 비교 대상은 Qwen 자사 모델(Qwen3.8-Flash-Next, Qwen3.8-27B)과 Inkling2 Mini뿐이다.
+Claude, GPT, Gemini 같은 비공개 모델은 없다.
+그리고 모든 항목에서 이기지도 않는다. GPQA는 86.9로 비교 대상 중 공동 최하위이고, Terminal Bench 4.1은 21.2로 Qwen3.8-Flash-Next(24.2)보다 낮다.</p>
+<p><strong>공식 차트는 “같은 체급 안에서 어디쯤인가”를 보여줄 뿐, “프론티어와 얼마나 차이 나는가”에는 답하지 않는다.</strong>
+그 질문에는 3장의 자료가 필요하다.</p>
+<h2 id="3-오픈-웨이트는-몇-달-뒤처져-있나">3. 오픈 웨이트는 몇 달 뒤처져 있나</h2>
+<h3 id="31-raschka의-측정-방법">3.1 Raschka의 측정 방법</h3>
+<p>Raschka는 Artificial Analysis의 <strong>Progress Index v1</strong>을 썼다<sup><a href="#user-content-fn-raschka-gap" id="user-content-fnref-raschka-gap-2" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup>.
+이유는 이렇다. 흔히 쓰는 Intelligence Index는 “the evaluations it uses change between versions”, 즉 버전마다 평가 구성이 바뀌어 시간에 따른 비교가 어렵다.</p>
+<p>Progress Index는 문항 반응 이론(IRT)으로 모델 능력과 문제 난도를 함께 추정해, 시간이 지나도 같은 눈금으로 비교할 수 있게 만든 지표다<sup><a href="#user-content-fn-aa-progress" id="user-content-fnref-aa-progress" data-footnote-ref="" aria-describedby="footnote-label">8</a></sup>.
+o3-mini(high)를 220, GPT-5.5(xhigh)를 320으로 기준을 잡았다.</p>
+<p>측정 방식은 단순하다.
+오픈 웨이트 모델의 가중치가 공개된 날, 공개 이용 가능한 비공개 모델이 같은 점수에 처음 도달한 날을 찾아 그 사이 날짜를 센다.</p>
+<h3 id="32-결과-출시-시점에-26개월">3.2 결과: 출시 시점에 2~6개월</h3>
+<figure class="figure"><img alt="오픈 웨이트 모델별 출시 시점 격차" title="출시 시점 격차(일). 같은 점수에 비공개 모델이 먼저 도달한 뒤 가중치가 공개되기까지 걸린 날 · 자료: Sebastian Raschka, 2026.12.3 · 차트: greenit_" loading="lazy" decoding="async" fetchpriority="auto" width="2400" height="1120" src="/_astro/chart-lag.Y1VKkUc4_LXbTE.webp" ><figcaption>출시 시점 격차(일). 같은 점수에 비공개 모델이 먼저 도달한 뒤 가중치가 공개되기까지 걸린 날 · 자료: Sebastian Raschka, 2026.12.3 · 차트: greenit_</figcaption></figure>
+<p>2026년 12월 3일 기준 숫자는 이렇다<sup><a href="#user-content-fn-raschka-gap" id="user-content-fnref-raschka-gap-3" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup>.</p>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>모델</th>
+<th>Progress Index</th>
+<th>비고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>비공개 1위</td>
+<td>Claude Fable 5.2</td>
+<td>368</td>
+<td></td>
+</tr>
+<tr>
+<td>오픈 웨이트 1위</td>
+<td>Kimi K3.1 Pro</td>
+<td>337</td>
+<td>가중치 공개일(11.4) 기준 64일 뒤</td>
+</tr>
+<tr>
+<td>미국 오픈 웨이트 1위</td>
+<td>Amazon Ergo</td>
+<td>323</td>
+<td>가중치 공개일(12.1) 기준 175일 뒤</td>
+</tr>
+</tbody>
+</table>
+<p>과거 주요 오픈 웨이트 모델의 출시 시점 격차는 Llama 3.1 405B 71일, DeepSeek-R1 130일, Kimi K3 95일이었다.
+Raschka의 결론은 “roughly 2 to 6 months behind at launch”다.
+중국 오픈 웨이트 1위와 미국 오픈 웨이트 1위 사이도 이 지표로 약 3개월 차이가 난다.</p>
+<p>단서도 함께 붙였다.</p>
+<blockquote>
+<p>Labs may have reached these scores earlier with private models.</p>
+</blockquote>
+<p>비공개 모델의 내부 버전까지 치면 실제 격차는 더 클 수 있다는 뜻이다.</p>
+<h3 id="33-다른-추정치">3.3 다른 추정치</h3>
+<ul>
+<li>Epoch AI는 2026년 1월 이후 오픈 최상위 모델이 평균 <strong>4개월</strong> 뒤처져 있다고 추정했다(2026.5.29)<sup><a href="#user-content-fn-epoch-gap" id="user-content-fnref-epoch-gap" data-footnote-ref="" aria-describedby="footnote-label">9</a></sup>.</li>
+<li>같은 Epoch AI가 사이버 보안 역량만 따로 보면 격차는 <strong>6~7개월</strong>이었다(2026.10.16)<sup><a href="#user-content-fn-epoch-cyber" id="user-content-fnref-epoch-cyber" data-footnote-ref="" aria-describedby="footnote-label">10</a></sup>.</li>
+<li>The Register는 Raschka의 분석을 “Chinese open-weight models now about six months behind the leaders”라는 제목으로 다뤘다<sup><a href="#user-content-fn-register" id="user-content-fnref-register" data-footnote-ref="" aria-describedby="footnote-label">11</a></sup>.</li>
+</ul>
+<p>지표와 영역에 따라 2개월에서 7개월까지 흔들린다.
+<strong>“오픈 웨이트는 몇 달 뒤처져 있다”는 말은 맞지만, “몇 달”이 정확히 몇인지는 무엇으로 재느냐에 달려 있다.</strong></p>
+<h2 id="4-점수와-가격-같이-보기">4. 점수와 가격 같이 보기</h2>
+<h3 id="41-intelligence-index-v502가-재는-것">4.1 Intelligence Index v5.0.2가 재는 것</h3>
+<p>현재 시점의 성능을 비교할 때는 Artificial Analysis의 Intelligence Index를 쓴다.
+v5.0.2는 4개 영역을 25%씩, 평가 9개로 구성한다<sup><a href="#user-content-fn-aa-method" id="user-content-fnref-aa-method" data-footnote-ref="" aria-describedby="footnote-label">12</a></sup>.</p>
+<table>
+<thead>
+<tr>
+<th>영역</th>
+<th>평가 (비중)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>지식 업무</td>
+<td>AA-Briefcase v1.1 (15%), AutomationBench-AA (5%), GDP.pdf (5%)</td>
+</tr>
+<tr>
+<td>코딩</td>
+<td>FrontierCode-AA 2.0 (15%), Terminal-Bench 4.1 (10%)</td>
+</tr>
+<tr>
+<td>과학</td>
+<td>Terminal-Bench-Science 0.1 (15%), CritPt v2 Hard (10%)</td>
+</tr>
+<tr>
+<td>일반</td>
+<td>AA-Omniscience v1.1 (15%), HLE-Diamond (10%)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-점수-비공개-1위-65-오픈-웨이트-1위-47">4.2 점수: 비공개 1위 65, 오픈 웨이트 1위 47</h3>
+<figure class="figure"><img alt="Intelligence Index 점수 비교" title="Intelligence Index v5.0.2 점수. 파랑은 가중치 비공개, 초록은 오픈 웨이트 · 자료: Artificial Analysis, 2026.12.7 · 차트: greenit_" loading="lazy" decoding="async" fetchpriority="auto" width="2400" height="1720" src="/_astro/chart-index.ByGRSHFR_ZVJJkc.webp" ><figcaption>Intelligence Index v5.0.2 점수. 파랑은 가중치 비공개, 초록은 오픈 웨이트 · 자료: Artificial Analysis, 2026.12.7 · 차트: greenit_</figcaption></figure>
+<p>비공개 상위 4개(65, 62, 62, 59)와 오픈 웨이트 1위 Kimi K3.1 Pro(47) 사이에 12점 이상의 간격이 있다.
+Qwen4-35B-A3B는 25점이다. 활성 3B짜리 모델이니 이 표에서 프론티어와 직접 겨룰 위치는 아니다.</p>
+<p>눈여겨볼 건 Qwen4-Max(43)다.
+<strong>알리바바의 비공개 플래그십이 오픈 웨이트 1위 Kimi K3.1 Pro보다 낮다.</strong></p>
+<h3 id="43-가격-출력-100만-토큰당-40-vs-036">4.3 가격: 출력 100만 토큰당 $40 vs $0.36</h3>
+<figure class="figure"><img alt="출력 토큰 가격 비교" title="출력 100만 토큰당 공식 API 가격 · 자료: Artificial Analysis(공식 가격 정리), 2026.12.7 · 차트: greenit_" loading="lazy" decoding="async" fetchpriority="auto" width="2400" height="1720" src="/_astro/chart-price.BmLRpych_Z1pRUI1.webp" ><figcaption>출력 100만 토큰당 공식 API 가격 · 자료: Artificial Analysis(공식 가격 정리), 2026.12.7 · 차트: greenit_</figcaption></figure>
+<p>공식 가격표로 다시 확인한 세 모델의 가격은 이렇다<sup><a href="#user-content-fn-price-claude" id="user-content-fnref-price-claude" data-footnote-ref="" aria-describedby="footnote-label">13</a></sup><sup><a href="#user-content-fn-price-kimi" id="user-content-fnref-price-kimi" data-footnote-ref="" aria-describedby="footnote-label">14</a></sup><sup><a href="#user-content-fn-price-qwen" id="user-content-fnref-price-qwen" data-footnote-ref="" aria-describedby="footnote-label">15</a></sup>.</p>
+<table>
+<thead>
+<tr>
+<th>모델</th>
+<th>입력</th>
+<th>출력</th>
+<th>캐시 적중 입력</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Fable 5.2</td>
+<td>$8</td>
+<td>$40</td>
+<td>$0.20</td>
+</tr>
+<tr>
+<td>Kimi K3.1 Pro</td>
+<td>$2</td>
+<td>$10</td>
+<td>$0.20</td>
+</tr>
+<tr>
+<td>Qwen4-35B-A3B (싱가포르)</td>
+<td>$0.06</td>
+<td>$0.36</td>
+<td>$0.003</td>
+</tr>
+</tbody>
+</table>
+<p>출력 기준으로 Fable 5.2는 Kimi K3.1 Pro의 4배, Qwen4-35B-A3B의 약 111배다.
+반면 캐시 적중 입력 가격은 Fable 5.2와 Kimi K3.1 Pro가 $0.20으로 같다.
+에이전트처럼 같은 컨텍스트를 반복해서 읽는 작업이라면 실제 비용 차이는 정가표보다 작아질 수 있다.</p>
+<h3 id="44-두-축을-같이-놓으면">4.4 두 축을 같이 놓으면</h3>
+<figure class="figure"><img alt="점수와 가격 산점도" title="세로는 Intelligence Index, 가로는 출력 가격(로그 눈금) · 자료: Artificial Analysis, 2026.12.7 · 차트: greenit_" loading="lazy" decoding="async" fetchpriority="auto" width="2400" height="1640" src="/_astro/chart-score-price.ClTGrp1y_Z1fcYP7.webp" ><figcaption>세로는 Intelligence Index, 가로는 출력 가격(로그 눈금) · 자료: Artificial Analysis, 2026.12.7 · 차트: greenit_</figcaption></figure>
+<p>점수와 가격을 한 평면에 놓으면 모델들이 왼쪽 아래에서 오른쪽 위로 거의 한 줄로 선다.
+비싼 만큼 점수가 높다는 뜻이고, 오픈 웨이트 모델은 그 줄의 왼쪽 아래 구간을 채우고 있다.</p>
+<p><strong>오픈 웨이트는 같은 점수를 더 싸게 사는 게 아니라, 낮은 점수 구간을 훨씬 싸게 제공한다.</strong>
+“프론티어급 성능을 공짜로”가 아니라 “몇 달 전 프론티어 성능을 훨씬 낮은 가격에”가 정확한 표현이다.</p>
+<h2 id="5-라이선스에서-확인할-것">5. 라이선스에서 확인할 것</h2>
+<p>“오픈 웨이트”라는 같은 이름 아래 라이선스 조건은 꽤 다르다.
+서비스에 넣기 전에 원문을 확인해야 하는 이유다.</p>
+<table>
+<thead>
+<tr>
+<th>모델</th>
+<th>라이선스</th>
+<th>상업 사용에서 확인할 조항</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen4-35B-A3B</td>
+<td>Apache-2.0</td>
+<td>별도 제한 없음</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash</td>
+<td>MIT</td>
+<td>별도 제한 없음</td>
+</tr>
+<tr>
+<td>GLM-5.3-Flash</td>
+<td>MIT</td>
+<td>별도 제한 없음</td>
+</tr>
+<tr>
+<td>Kimi K3.1 Pro</td>
+<td>Kimi K3.1-Pro License (MIT 변형)</td>
+<td>모델 서비스(MaaS) 매출이 12개월 연속 2천만 달러를 넘으면 별도 계약. 월 사용자 1억 명 또는 월매출 2천만 달러를 넘는 제품은 화면에 “Kimi K3.1-Pro” 표시<sup><a href="#user-content-fn-lic-kimi" id="user-content-fnref-lic-kimi" data-footnote-ref="" aria-describedby="footnote-label">16</a></sup></td>
+</tr>
+<tr>
+<td>Amazon Ergo</td>
+<td>Amazon Ergo Open-Weights License</td>
+<td>허용 사용 정책(AUP) 준수, MaaS 매출 2천만 달러 초과 시 별도 계약, 학습 데이터 역추적 금지, 18세 미만 대상 아님<sup><a href="#user-content-fn-lic-ergo" id="user-content-fnref-lic-ergo" data-footnote-ref="" aria-describedby="footnote-label">17</a></sup></td>
+</tr>
+<tr>
+<td>GLM-5.3 (플래그십)</td>
+<td>GLM-5.3 License</td>
+<td>MaaS 매출 100억 달러 초과 시 Z.AI 보안 심사<sup><a href="#user-content-fn-lic-glm" id="user-content-fnref-lic-glm" data-footnote-ref="" aria-describedby="footnote-label">18</a></sup></td>
+</tr>
+</tbody>
+</table>
+<p>대부분의 개인 개발자나 스타트업은 매출 기준선에 걸리지 않는다.
+다만 Ergo의 AUP처럼 <strong>용도 자체를 제한하는 조항</strong>은 규모와 상관없이 적용된다.
+특히 EU AI Act의 고위험 용도나 사람의 감독 없는 중대한 결정에 쓰려는 경우라면 원문을 먼저 읽어야 한다.</p>
+<h2 id="6-맥에서-qwen4-35b-a3b-돌려-보기">6. 맥에서 Qwen4-35B-A3B 돌려 보기</h2>
+<figure class="figure"><img alt="MacBook Pro 16인치" title="MacBook Pro (16-inch, M4 Pro) · AzureSaturn, CC0 (Wikimedia Commons)" loading="lazy" decoding="async" fetchpriority="auto" width="1920" height="1440" src="/_astro/macbook-pro.BDhL_OHO_ZpPHPy.webp" ><figcaption>MacBook Pro (16-inch, M4 Pro) · AzureSaturn, CC0 (Wikimedia Commons)</figcaption></figure>
+<h3 id="61-필요한-메모리">6.1 필요한 메모리</h3>
+<figure class="figure"><img alt="LM Studio의 Qwen4-35B-A3B 페이지" title="LM Studio 모델 페이지. Minimum system memory 22 GB로 표시된다 · 출처: lmstudio.ai" loading="lazy" decoding="async" fetchpriority="auto" width="1460" height="1600" src="/_astro/lmstudio.D9Wo9ETb_1tjz23.webp" ><figcaption>LM Studio 모델 페이지. Minimum system memory 22 GB로 표시된다 · 출처: lmstudio.ai</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>실행 방법</th>
+<th>파일 크기 / 필요 메모리</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LM Studio</td>
+<td>다운로드 21.5GB, 최소 메모리 22GB</td>
+<td>LM Studio 공식<sup><a href="#user-content-fn-lmstudio" id="user-content-fnref-lmstudio" data-footnote-ref="" aria-describedby="footnote-label">19</a></sup></td>
+</tr>
+<tr>
+<td>llama.cpp GGUF Q4_K_M</td>
+<td>32.9GB (+ MTP 1.09GB)</td>
+<td>ggml-org<sup><a href="#user-content-fn-ggml" id="user-content-fnref-ggml" data-footnote-ref="" aria-describedby="footnote-label">20</a></sup></td>
+</tr>
+<tr>
+<td>Ollama <code>qwen4:35b-a3b-q4_K_M</code></td>
+<td>37GB</td>
+<td>Ollama 공식<sup><a href="#user-content-fn-ollama" id="user-content-fnref-ollama" data-footnote-ref="" aria-describedby="footnote-label">21</a></sup></td>
+</tr>
+<tr>
+<td>Unsloth 4비트 (n-gram 표를 SSD로)</td>
+<td>21~25GB</td>
+<td>Unsloth 문서<sup><a href="#user-content-fn-unsloth" id="user-content-fnref-unsloth" data-footnote-ref="" aria-describedby="footnote-label">22</a></sup></td>
+</tr>
+</tbody>
+</table>
+<p>n-gram 표를 SSD로 빼는지에 따라 필요한 메모리가 10GB 넘게 달라진다.
+이걸 바탕으로 맥 메모리별로 판단하면 다음과 같다. <strong>이 판단은 위 공식 수치에서 내가 추론한 것</strong>이고, 직접 실측한 값은 아니다.</p>
+<table>
+<thead>
+<tr>
+<th>맥 메모리</th>
+<th>판단</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16GB</td>
+<td>사실상 어렵다. 2비트 양자화로만 가능하다는 커뮤니티 주장이 있다</td>
+</tr>
+<tr>
+<td>24GB</td>
+<td>빠듯하다. LM Studio 최소 22GB에 OS와 앱이 쓰는 몫을 더하면 짧은 컨텍스트에서만 현실적이다</td>
+</tr>
+<tr>
+<td>32GB</td>
+<td>가능하다. n-gram 표를 SSD로 빼거나 LM Studio 버전을 쓴다</td>
+</tr>
+<tr>
+<td>48GB 이상</td>
+<td>여유 있다</td>
+</tr>
+</tbody>
+</table>
+<p>참고로 실측 사례는 둘 있다.
+Simon Willison은 M5 MacBook Pro에서 약 84 tok/s가 나왔다고 했고<sup><a href="#user-content-fn-simonw" id="user-content-fnref-simonw" data-footnote-ref="" aria-describedby="footnote-label">23</a></sup>, Raschka는 DGX Spark에서 Q4_K_M으로 최대 RAM 32.5GiB, 약 55 tok/s를 기록했다<sup><a href="#user-content-fn-raschka-qwen4" id="user-content-fnref-raschka-qwen4-4" data-footnote-ref="" aria-describedby="footnote-label">7</a></sup>.</p>
+<figure class="figure"><img alt="NVIDIA DGX Spark" title="Raschka가 실측에 쓴 것과 같은 기종인 NVIDIA DGX Spark · Daniel Lu, CC BY-SA 4.0 (Wikimedia Commons)" loading="lazy" decoding="async" fetchpriority="auto" width="1920" height="1185" src="/_astro/dgx-spark.FP-5S0v__mba2t.webp" ><figcaption>Raschka가 실측에 쓴 것과 같은 기종인 NVIDIA DGX Spark · Daniel Lu, CC BY-SA 4.0 (Wikimedia Commons)</figcaption></figure>
+<h3 id="62-실행-명령">6.2 실행 명령</h3>
+<p>아래 명령은 각 공식 페이지에 적힌 그대로다.</p>
+<p><strong>llama.cpp</strong> (<code>qwen4_moe</code>를 지원하는 빌드 필요)<sup><a href="#user-content-fn-ggml" id="user-content-fnref-ggml-2" data-footnote-ref="" aria-describedby="footnote-label">20</a></sup></p>
+<div class="expressive-code"><figure class="frame is-terminal"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#6F42C1;--1:#B392F0">llama</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">serve</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">-hf</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M</span></div></div><div class="ec-line"><div class="code"><span style="--0:#616972;--1:#99A0A6"># MTP로 생성 속도 높이기</span></div></div><div class="ec-line"><div class="code"><span style="--0:#6F42C1;--1:#B392F0">llama</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">serve</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">-hf</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">--spec-type</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">draft-mtp</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">--spec-draft-n-max</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">3</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_Mllama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M --spec-type draft-mtp --spec-draft-n-max 3"><div></div></button></div></figure></div>
+<p><strong>Ollama</strong><sup><a href="#user-content-fn-ollama" id="user-content-fnref-ollama-2" data-footnote-ref="" aria-describedby="footnote-label">21</a></sup></p>
+<div class="expressive-code"><figure class="frame is-terminal"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#6F42C1;--1:#B392F0">ollama</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">run</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">qwen4</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="ollama run qwen4"><div></div></button></div></figure></div>
+<p><strong>MLX</strong> (텍스트 전용 4비트, 커뮤니티 변환)<sup><a href="#user-content-fn-hf-blog" id="user-content-fnref-hf-blog-5" data-footnote-ref="" aria-describedby="footnote-label">4</a></sup></p>
+<div class="expressive-code"><figure class="frame is-terminal"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#6F42C1;--1:#B392F0">mlx_lm.generate</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">--model</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">mlx-community/Qwen4-35B-A3B-4bit-text</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">--prompt</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">"Explain sparse attention like I am 5"</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">--max-tokens</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">4096</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="mlx_lm.generate --model mlx-community/Qwen4-35B-A3B-4bit-text \  --prompt &#x22;Explain sparse attention like I am 5&#x22; \  --max-tokens 4096"><div></div></button></div></figure></div>
+<p><strong>LM Studio</strong>는 앱에서 <code>qwen/qwen4-35b-a3b</code>를 검색해 내려받으면 된다.</p>
+<h3 id="63-비교-오픈-웨이트-1위를-직접-돌리려면">6.3 비교: 오픈 웨이트 1위를 직접 돌리려면</h3>
+<figure class="figure"><img alt="NVIDIA DGX B200" title="GPU 8장으로 구성된 NVIDIA DGX B200 · Pokiiri, CC BY-SA 4.0 (Wikimedia Commons)" loading="lazy" decoding="async" fetchpriority="auto" width="1920" height="1948" src="/_astro/dgx-b200.DiEeyugp_16Yl1S.webp" ><figcaption>GPU 8장으로 구성된 NVIDIA DGX B200 · Pokiiri, CC BY-SA 4.0 (Wikimedia Commons)</figcaption></figure>
+<p>같은 “오픈 웨이트”라도 Kimi K3.1 Pro는 차원이 다르다.
+vLLM 공식 레시피의 가장 단순한 구성은 GPU 8장 텐서 병렬, 즉 B300 서버 한 대다<sup><a href="#user-content-fn-vllm-kimi" id="user-content-fnref-vllm-kimi" data-footnote-ref="" aria-describedby="footnote-label">24</a></sup>.
+총 2.8조 파라미터, 활성 104B 모델이라 노트북에서 돌릴 수 있는 규모가 아니다.</p>
+<p><strong>오픈 웨이트 1위 모델의 “오픈”은 대부분의 개발자에게 “다른 회사 API로도 쓸 수 있다”는 뜻에 가깝다.</strong>
+내 컴퓨터에서 직접 돌린다는 의미의 오픈은 Qwen4-35B-A3B 같은 작은 모델에서 시작된다.</p>
+<h2 id="7-격차는-줄고-있나-세-가지-시각">7. 격차는 줄고 있나: 세 가지 시각</h2>
+<p>이 질문에는 전문가들의 판단이 갈린다.</p>
+<table>
+<thead>
+<tr>
+<th>시각</th>
+<th>누가</th>
+<th>근거가 된 말</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>그대로다</td>
+<td>Sebastian Raschka (The Register, 2026.12.4)</td>
+<td>격차는 “stayed more or less the same over the course of the year”<sup><a href="#user-content-fn-register" id="user-content-fnref-register-2" data-footnote-ref="" aria-describedby="footnote-label">11</a></sup></td>
+</tr>
+<tr>
+<td>줄고 있다</td>
+<td>SemiAnalysis (2026.8.21)</td>
+<td>“with each generation, open-source models take half as long to catch up”<sup><a href="#user-content-fn-semianalysis" id="user-content-fnref-semianalysis" data-footnote-ref="" aria-describedby="footnote-label">25</a></sup></td>
+</tr>
+<tr>
+<td>앞선 적은 없다</td>
+<td>Tomasz Tunguz, Theory Ventures (2026.7.20)</td>
+<td>“Open-source models have never taken an open-water lead”<sup><a href="#user-content-fn-tunguz" id="user-content-fnref-tunguz" data-footnote-ref="" aria-describedby="footnote-label">26</a></sup></td>
+</tr>
+</tbody>
+</table>
+<p>세 시각은 서로 모순되지 않는다.
+따라잡는 속도는 빨라지고 있을 수 있지만, 프론티어도 계속 움직이기 때문에 간격은 비슷하게 유지되고, 오픈이 먼저 앞서 나간 적은 아직 없다.
+Raschka는 같은 인터뷰에서 “December/January are busy release months for the Chinese open models”라고 덧붙였다. 연말과 연초에 이 그래프가 다시 움직일 수 있다는 뜻이다.</p>
+<h2 id="8-개발자로서-드는-생각">8. 개발자로서 드는 생각</h2>
+<p>개인적으로는 이번 Qwen4 출시가 오픈 웨이트의 성격이 바뀌는 지점이라고 본다.</p>
+<p>한동안 오픈 웨이트의 가장 큰 매력은 “프론티어를 따라잡는다”는 기대였다.
+그런데 Qwen4와 GLM-5.4를 보면, 회사들은 최상위 모델을 API로 두고 작고 효율적인 모델을 공개하는 쪽으로 움직이고 있다.
+<strong>오픈 웨이트의 경쟁력은 점점 “최고 성능”보다 “통제할 수 있는 성능”으로 옮겨 가는 것 같다.</strong></p>
+<p>내 데이터를 밖으로 보내지 않아도 되는 것, 요금 정책이 바뀌어도 그대로 쓸 수 있는 것, 원하는 대로 양자화하고 붙일 수 있는 것.
+이건 점수표에 나오지 않지만, 제품을 만드는 입장에서는 꽤 큰 가치다.</p>
+<p>반대로 가장 어려운 작업에는 여전히 프론티어 모델이 필요하다.
+그래서 현실적인 답은 “둘 중 하나”가 아니라 “작업마다 나누기”라고 생각한다.</p>
+<aside class="callout callout-tip">
+<p class="callout-title">작업별 모델 고르기 체크리스트</p>
+<ul>
+<li>이 작업에 필요한 건 최고 성능인가, 충분한 성능인가?</li>
+<li>입력 데이터를 외부 API로 보내도 되는가?</li>
+<li>같은 컨텍스트를 반복해서 읽는가? (그렇다면 캐시 가격까지 비교한다)</li>
+<li>월 사용량 기준으로 출력 토큰 비용이 얼마인가?</li>
+<li>라이선스에 용도 제한(AUP)이나 표시 의무가 있는가?</li>
+<li>직접 돌린다면 내 장비 메모리는 모델 크기보다 충분히 큰가?</li>
+</ul>
+</aside>
+<p><strong>격차를 몇 달로 재는 것보다, 내 작업에 그 몇 달이 필요한지를 먼저 묻는 게 더 쓸모 있는 질문이다.</strong></p>
+<h2 id="더-읽을-거리">더 읽을 거리</h2>
+<figure class="figure"><img alt="Build a Reasoning Model (From Scratch) 표지" title="《Build a Reasoning Model (From Scratch)》 표지. 이미지 출처: Manning" loading="lazy" decoding="async" fetchpriority="auto" width="360" height="451" src="/_astro/book-build-a-reasoning-model.BUHxCCJG_Z16l6iY.webp" ><figcaption>《Build a Reasoning Model (From Scratch)》 표지. 이미지 출처: Manning</figcaption></figure>
+<ul>
+<li>Sebastian Raschka, 《Build a Reasoning Model (From Scratch)》, Manning, 2026년 6월. 작은 Qwen3 기반 모델 위에 추론 기법을 직접 구현하고, 부록에서 Qwen3 아키텍처 전체를 처음부터 구현해 설명한다<sup><a href="#user-content-fn-book" id="user-content-fnref-book" data-footnote-ref="" aria-describedby="footnote-label">27</a></sup>. Qwen 계열 구조를 코드로 따라가 보고 싶다면 읽어 보길 추천한다.</li>
+<li>Hugging Face 블로그, “Qwen4” 소개 글: PLE, QSA, MTP 구조를 그림과 함께 설명한다<sup><a href="#user-content-fn-hf-blog" id="user-content-fnref-hf-blog-6" data-footnote-ref="" aria-describedby="footnote-label">4</a></sup>.</li>
+<li>Sebastian Raschka, “Good morning, Qwen4!”: 이전 세대와의 구조 차이와 실측 결과<sup><a href="#user-content-fn-raschka-qwen4" id="user-content-fnref-raschka-qwen4-5" data-footnote-ref="" aria-describedby="footnote-label">7</a></sup>.</li>
+<li>Sebastian Raschka, LLM Architecture Gallery의 Qwen4-35B-A3B 카드<sup><a href="#user-content-fn-gallery" id="user-content-fnref-gallery" data-footnote-ref="" aria-describedby="footnote-label">28</a></sup>.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li>Alibaba Cloud, “Alibaba Unveils Qwen4-Max”, 2026.11.16</li>
+<li>Qwen, Qwen4-35B-A3B 모델 카드 (Hugging Face)</li>
+<li>Hugging Face, “Qwen4” 블로그, 2026.12.4</li>
+<li>Sebastian Raschka, “How Far Behind Are Open-Weight Models?”, 2026.12.3</li>
+<li>Sebastian Raschka, “Good morning, Qwen4!”, 2026.12.4</li>
+<li>Artificial Analysis, 리더보드·모델 페이지·방법론 문서 (2026.12.7 열람)</li>
+<li>Epoch AI, 오픈·비공개 모델 격차 데이터 인사이트 (2026.5.29, 2026.10.16)</li>
+<li>The Register, Raschka 인터뷰 기사, 2026.12.4</li>
+<li>SemiAnalysis, “Are Open Models Catching Up?”, 2026.8.21</li>
+<li>Tomasz Tunguz, “Open Models Tack Toward the Frontier”, 2026.7.20</li>
+<li>Anthropic·Moonshot AI·Alibaba Cloud 공식 가격표 (2026.12.7 열람)</li>
+<li>각 모델의 LICENSE 원문 (Hugging Face)</li>
+</ul>
+<section data-footnotes="" class="footnotes"><h2 class="sr-only" id="footnote-label">각주</h2>
+<ol>
+<li id="user-content-fn-raschka-gap">
+<p><a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html">Sebastian Raschka, How Far Behind Are Open-Weight Models?</a> (2026.12.3) <a href="#user-content-fnref-raschka-gap" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a> <a href="#user-content-fnref-raschka-gap-2" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩<sup>2</sup></a> <a href="#user-content-fnref-raschka-gap-3" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩<sup>3</sup></a></p>
+</li>
+<li id="user-content-fn-qwen-max">
+<p><a href="https://www.alibabacloud.com/press-room/alibaba-unveils-qwen4-max">Alibaba Cloud, Alibaba Unveils Qwen4-Max</a> (2026.11.16) <a href="#user-content-fnref-qwen-max" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-qwen-card">
+<p><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Hugging Face, Qwen/Qwen4-35B-A3B</a> <a href="#user-content-fnref-qwen-card" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a> <a href="#user-content-fnref-qwen-card-2" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩<sup>2</sup></a></p>
+</li>
+<li id="user-content-fn-hf-blog">
+<p><a href="https://huggingface.co/blog/qwen4">Hugging Face, Qwen4 블로그</a> (2026.12.4) <a href="#user-content-fnref-hf-blog" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a> <a href="#user-content-fnref-hf-blog-2" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩<sup>2</sup></a> <a href="#user-content-fnref-hf-blog-3" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩<sup>3</sup></a> <a href="#user-content-fnref-hf-blog-4" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩<sup>4</sup></a> <a href="#user-content-fnref-hf-blog-5" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩<sup>5</sup></a> <a href="#user-content-fnref-hf-blog-6" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩<sup>6</sup></a></p>
+</li>
+<li id="user-content-fn-transformers-doc">
+<p>Hugging Face transformers 저장소의 <code>docs/source/en/model_doc/qwen4.md</code> (2026.12.3 추가). 예제 체크포인트로 <code>Qwen/Qwen4-27B</code>를 쓴다. <a href="#user-content-fnref-transformers-doc" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-aa-glm54">
+<p><a href="https://artificialanalysis.ai/models/glm-5-4">Artificial Analysis, GLM-5.4</a>. 가중치 비공개로 표시. <a href="#user-content-fnref-aa-glm54" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-raschka-qwen4">
+<p><a href="https://sebastianraschka.com/blog/2026/good-morning-qwen4.html">Sebastian Raschka, Good morning, Qwen4!</a> (2026.12.4) <a href="#user-content-fnref-raschka-qwen4" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a> <a href="#user-content-fnref-raschka-qwen4-2" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩<sup>2</sup></a> <a href="#user-content-fnref-raschka-qwen4-3" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩<sup>3</sup></a> <a href="#user-content-fnref-raschka-qwen4-4" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩<sup>4</sup></a> <a href="#user-content-fnref-raschka-qwen4-5" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩<sup>5</sup></a></p>
+</li>
+<li id="user-content-fn-aa-progress">
+<p><a href="https://artificialanalysis.ai/methodology/progress-index">Artificial Analysis, Progress Index 방법론</a> <a href="#user-content-fnref-aa-progress" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-epoch-gap">
+<p><a href="https://epoch.ai/data-insights/open-closed-eci-gap">Epoch AI, open-closed ECI gap</a> (2026.5.29) <a href="#user-content-fnref-epoch-gap" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-epoch-cyber">
+<p><a href="https://epoch.ai/topics/open-models">Epoch AI, Open models</a> (사이버 역량 격차, 2026.10.16) <a href="#user-content-fnref-epoch-cyber" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-register">
+<p><a href="https://www.theregister.com/a/5314471">The Register, Thomas Claburn</a> (2026.12.4) <a href="#user-content-fnref-register" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a> <a href="#user-content-fnref-register-2" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩<sup>2</sup></a></p>
+</li>
+<li id="user-content-fn-aa-method">
+<p><a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">Artificial Analysis, Intelligence Benchmarking 방법론</a> <a href="#user-content-fnref-aa-method" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-price-claude">
+<p><a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude API 가격</a> <a href="#user-content-fnref-price-claude" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-price-kimi">
+<p><a href="https://platform.kimi.ai/docs/pricing/chat">Kimi API 가격</a> <a href="#user-content-fnref-price-kimi" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-price-qwen">
+<p><a href="https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b">Alibaba Cloud Model Studio, qwen4-35b-a3b</a>. 싱가포르 리전 기준. <a href="#user-content-fnref-price-qwen" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-lic-kimi">
+<p><a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/LICENSE">Kimi K3.1 Pro LICENSE</a> §2~§4 <a href="#user-content-fnref-lic-kimi" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-lic-ergo">
+<p><a href="https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md">Amazon Ergo LICENSE</a> §2~§4, Exhibit A (AUP, 2026.12.1) <a href="#user-content-fnref-lic-ergo" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-lic-glm">
+<p><a href="https://huggingface.co/zai-org/GLM-5.3/blob/main/LICENSE">GLM-5.3 LICENSE</a> §2 <a href="#user-content-fnref-lic-glm" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-lmstudio">
+<p><a href="https://lmstudio.ai/models/qwen/qwen4-35b-a3b">LM Studio, qwen/qwen4-35b-a3b</a> <a href="#user-content-fnref-lmstudio" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-ggml">
+<p><a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF">ggml-org/Qwen4-35B-A3B-GGUF</a> <a href="#user-content-fnref-ggml" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a> <a href="#user-content-fnref-ggml-2" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩<sup>2</sup></a></p>
+</li>
+<li id="user-content-fn-ollama">
+<p><a href="https://ollama.com/library/qwen4">Ollama, qwen4</a> <a href="#user-content-fnref-ollama" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a> <a href="#user-content-fnref-ollama-2" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩<sup>2</sup></a></p>
+</li>
+<li id="user-content-fn-unsloth">
+<p><a href="https://unsloth.ai/docs/models/qwen4">Unsloth, Qwen4 문서</a> <a href="#user-content-fnref-unsloth" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-simonw">
+<p><a href="https://news.ycombinator.com/item?id=50756539">Simon Willison, Hacker News 댓글</a> (2026.12.4) <a href="#user-content-fnref-simonw" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-vllm-kimi">
+<p><a href="https://recipes.vllm.ai/moonshotai/Kimi-K3.1-Pro.md">vLLM 레시피, Kimi K3.1 Pro</a> <a href="#user-content-fnref-vllm-kimi" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-semianalysis">
+<p><a href="https://newsletter.semianalysis.com/p/are-open-models-catching-up">SemiAnalysis, Are Open Models Catching Up?</a> (2026.8.21, 유료 글로 공개된 부분만 확인) <a href="#user-content-fnref-semianalysis" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-tunguz">
+<p><a href="https://tomtunguz.com/open-models-tack-toward-the-frontier/">Tomasz Tunguz, Open Models Tack Toward the Frontier</a> (2026.7.20) <a href="#user-content-fnref-tunguz" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-book">
+<p><a href="https://www.manning.com/books/build-a-reasoning-model-from-scratch">Manning, Build a Reasoning Model (From Scratch)</a>, <a href="https://www.sebastianraschka.com/blog/2026/build-a-reasoning-model-from-scratch-is-out.html">저자 출간 공지</a> <a href="#user-content-fnref-book" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-gallery">
+<p><a href="https://sebastianraschka.com/llm-architecture-gallery/models/qwen4-35b-a3b/">LLM Architecture Gallery, Qwen4-35B-A3B</a> <a href="#user-content-fnref-gallery" data-footnote-backref="" aria-label="본문으로 돌아가기" class="data-footnote-backref">↩</a></p>
+</li>
+</ol>
+</section> </div>  <div class="share-row" data-astro-cid-mlqvxohi> <button class="share" type="button" data-label="공유하기" data-copied="링크를 복사했어요" data-astro-cid-mlqvxohi> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-mlqvxohi><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13" data-astro-cid-mlqvxohi></path></svg> <span data-astro-cid-mlqvxohi>공유하기</span> </button> </div>  </article> <section class="container related" data-astro-cid-mlqvxohi> <h2 data-astro-cid-mlqvxohi>기술의 다른 글</h2> <ul data-astro-cid-mlqvxohi> <li data-astro-cid-mlqvxohi><a href="/posts/tech/truffle-dreaming/" class="item has-thumb" data-astro-cid-cgmceoa6> <div class="body" data-astro-cid-cgmceoa6> <div class="chips" data-astro-cid-cgmceoa6> <span class="chip accent" data-astro-cid-cgmceoa6>기술</span> <span class="chip" data-astro-cid-cgmceoa6>2026년 12월 8일</span>  </div> <h3 class="title" data-astro-cid-cgmceoa6>밤마다 나를 학습한다는 컴퓨터 트러플, 공식 문서로 뜯어봤다</h3> <p class="desc" data-astro-cid-cgmceoa6>Deepshard의 Truffle¹은 매일 밤 사용자의 하루로 자기 모델에 어댑터를 학습시킨다고 말한다. 공식 저널, FAQ, 개인정보처리방침을 기준으로 무엇을 어떻게 배우는지, 무엇이 아직 확인되지 않았는지 정리했다.</p> </div> <div class="thumb" data-astro-cid-cgmceoa6> <img src="/_astro/truffle-bedroom.BvoHLkam_Z2cpVDp.webp" srcset="/_astro/truffle-bedroom.BvoHLkam_azDqO.webp 96w, /_astro/truffle-bedroom.BvoHLkam_4TEDX.webp 192w, /_astro/truffle-bedroom.BvoHLkam_1aFhke.webp 228w, /_astro/truffle-bedroom.BvoHLkam_Z6g3G2.webp 456w" alt sizes="(max-width: 640px) 96px, 228px" data-astro-cid-cgmceoa6="true" loading="lazy" decoding="async" fetchpriority="auto" width="1800" height="1309"> </div> </a> </li><li data-astro-cid-mlqvxohi><a href="/posts/tech/ai-agent-race/" class="item has-thumb" data-astro-cid-cgmceoa6> <div class="body" data-astro-cid-cgmceoa6> <div class="chips" data-astro-cid-cgmceoa6> <span class="chip accent" data-astro-cid-cgmceoa6>기술</span> <span class="chip" data-astro-cid-cgmceoa6>2026년 12월 7일</span>  </div> <h3 class="title" data-astro-cid-cgmceoa6>피클이 쏘아 올린 AI 비서 경쟁, 승부는 들어갈 문이다</h3> <p class="desc" data-astro-cid-cgmceoa6>피클이 11월 신규 설치 3위에 오른 뒤 2주 만에 코레일·쿠팡·네이버·무신사가 외부 AI 에이전트를 막았다. 미국에서는 아마존이 메타 Muse를 막았다. 누가 어떤 방식으로 문을 닫고, 대신 어떤 통로를 여는지 1차 자료로 정리했다.</p> </div> <div class="thumb" data-astro-cid-cgmceoa6> <img src="/_astro/kakao-kanana-space.CFPztUOW_fFHel.webp" srcset="/_astro/kakao-kanana-space.CFPztUOW_Z1RnfRw.webp 96w, /_astro/kakao-kanana-space.CFPztUOW_2ublWt.webp 192w, /_astro/kakao-kanana-space.CFPztUOW_yCdt2.webp 228w, /_astro/kakao-kanana-space.CFPztUOW_197FY0.webp 456w" alt sizes="(max-width: 640px) 96px, 228px" data-astro-cid-cgmceoa6="true" loading="lazy" decoding="async" fetchpriority="auto" width="1600" height="1066"> </div> </a> </li><li data-astro-cid-mlqvxohi><a href="/posts/tech/weekly-tech-news-ep02/" class="item has-thumb" data-astro-cid-cgmceoa6> <div class="body" data-astro-cid-cgmceoa6> <div class="chips" data-astro-cid-cgmceoa6> <span class="chip accent" data-astro-cid-cgmceoa6>기술</span> <span class="chip" data-astro-cid-cgmceoa6>2026년 12월 6일</span>  </div> <h3 class="title" data-astro-cid-cgmceoa6>주간 테크뉴스 EP.02: AI가 찾은 암호 약점부터 Cursor의 새 이름까지</h3> <p class="desc" data-astro-cid-cgmceoa6>2026년 11월 30일부터 12월 5일까지 개발자에게 닿는 글로벌 테크 뉴스 10개를 원문, 핵심 정리, 개발자의 생각 순서로 정리했다.</p> </div> <div class="thumb portrait" data-astro-cid-cgmceoa6> <img src="/_astro/cover.Bf43sy3m_xz0YV.webp" srcset="/_astro/cover.Bf43sy3m_rriez.webp 96w, /_astro/cover.Bf43sy3m_ZNLqFc.webp 192w, /_astro/cover.Bf43sy3m_Z1MxWiA.webp 228w, /_astro/cover.Bf43sy3m_Z1lX8aV.webp 456w" alt sizes="(max-width: 640px) 96px, 228px" data-astro-cid-cgmceoa6="true" loading="lazy" decoding="async" fetchpriority="auto" width="1080" height="1350"> </div> </a> </li> </ul> </section><dialog class="lightbox" aria-label="이미지 크게 보기" data-astro-cid-gixpweiw> <img alt="" data-astro-cid-gixpweiw> <button type="button" aria-label="닫기" data-astro-cid-gixpweiw>✕</button> </dialog> <script type="module">const e=document.querySelector("dialog.lightbox"),o=e?.querySelector("img");e&&o&&(document.querySelectorAll(".prose img").forEach(c=>{c.addEventListener("click",()=>{o.src=c.currentSrc||c.src,o.alt=c.alt,e.showModal()})}),e.addEventListener("click",()=>e.close()));</script>   </main> <footer class="footer" data-astro-cid-sz7xmlte> <div class="container" data-astro-cid-sz7xmlte> <nav class="cols" aria-label="사이트 링크" data-astro-cid-sz7xmlte> <div class="col" data-astro-cid-sz7xmlte> <p class="col-title" data-astro-cid-sz7xmlte>카테고리</p> <ul data-astro-cid-sz7xmlte> <li data-astro-cid-sz7xmlte><a href="/category/tech/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>기술</a></li><li data-astro-cid-sz7xmlte><a href="/category/planning/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>기획</a></li><li data-astro-cid-sz7xmlte><a href="/category/marketing/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>마케팅</a></li><li data-astro-cid-sz7xmlte><a href="/category/reading/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>독서</a></li> </ul> </div><div class="col" data-astro-cid-sz7xmlte> <p class="col-title" data-astro-cid-sz7xmlte>시리즈</p> <ul data-astro-cid-sz7xmlte> <li data-astro-cid-sz7xmlte><a href="/series/design-myself/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>나를 설계하는 일</a></li><li data-astro-cid-sz7xmlte><a href="/series/recipeu/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>레시퓨</a></li><li data-astro-cid-sz7xmlte><a href="/series/spring-boot-files/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>Spring Boot 파일 처리</a></li><li data-astro-cid-sz7xmlte><a href="/series/worship-ppt/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>찬양 PPT 자동생성기</a></li><li data-astro-cid-sz7xmlte><a href="/series/insights/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>인사이트</a></li><li data-astro-cid-sz7xmlte><a href="/series/one-book-a-day-2021/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>1일 1책 챌린지 (2021)</a></li> </ul> </div><div class="col" data-astro-cid-sz7xmlte> <p class="col-title" data-astro-cid-sz7xmlte>블로그</p> <ul data-astro-cid-sz7xmlte> <li data-astro-cid-sz7xmlte><a href="/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>모든 글</a></li><li data-astro-cid-sz7xmlte><a href="/about/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>소개</a></li><li data-astro-cid-sz7xmlte><a href="/search/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>검색</a></li> </ul> </div><div class="col" data-astro-cid-sz7xmlte> <p class="col-title" data-astro-cid-sz7xmlte>SNS</p> <ul data-astro-cid-sz7xmlte> <li data-astro-cid-sz7xmlte><a href="https://www.instagram.com/greenit_/" target="_blank" rel="noopener" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>Instagram @greenit_</a></li> </ul> </div> </nav> <div class="info" data-astro-cid-sz7xmlte> <p class="name" data-astro-cid-sz7xmlte>그리닛</p> <p data-astro-cid-sz7xmlte>기술, 기획, 마케팅, 그리고 읽은 것들을 기록합니다.</p> <p data-astro-cid-sz7xmlte>© 2026 그리닛. All rights reserved.</p> <button class="theme" type="button" id="theme-toggle" data-astro-cid-sz7xmlte> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-sz7xmlte><circle cx="12" cy="12" r="9" data-astro-cid-sz7xmlte></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" data-astro-cid-sz7xmlte></path></svg> <span class="theme-label" data-light="라이트 모드" data-dark="다크 모드" data-astro-cid-sz7xmlte>라이트 모드</span> </button> </div> </div> </footer> <script type="module">const n=document.getElementById("theme-toggle"),t=n?.querySelector(".theme-label"),a=document.documentElement,c=()=>a.dataset.theme??(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),d=()=>{if(!t)return;const e=t;e.textContent=c()==="dark"?e.dataset.dark??"":e.dataset.light??""};d();n?.addEventListener("click",()=>{const e=c()==="dark"?"light":"dark";a.dataset.theme=e;try{localStorage.setItem("theme",e)}catch{}window.dispatchEvent(new CustomEvent("themechange",{detail:e}))});window.addEventListener("themechange",d);</script>  </body></html> <script type="module">const t=document.querySelector(".share");t?.addEventListener("click",async()=>{const e=t.querySelector("span");try{navigator.share?await navigator.share({title:document.title,url:location.href}):(await navigator.clipboard.writeText(location.href),e.textContent=t.dataset.copied??"",setTimeout(()=>e.textContent=t.dataset.label??"",1600))}catch{}});</script> 

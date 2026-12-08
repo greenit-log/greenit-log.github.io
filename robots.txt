@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /search/
+Disallow: /en/search/
+
+Sitemap: https://greenit-log.github.io/sitemap-index.xml
