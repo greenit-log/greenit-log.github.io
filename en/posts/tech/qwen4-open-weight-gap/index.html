@@ -1,0 +1,525 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What the Qwen4 Release Says About the Gap Between Open-Weight and Frontier Models | greenit</title><meta name="description" content="The Qwen4 lineup, the architecture of Qwen4-35B-A3B, how many months open-weight models trail closed ones, and the scores, prices, licences and local requirements, all from primary sources."><link rel="canonical" href="https://greenit-log.github.io/en/posts/tech/qwen4-open-weight-gap/"><meta property="og:type" content="article"><meta property="og:site_name" content="greenit"><meta property="og:title" content="What the Qwen4 Release Says About the Gap Between Open-Weight and Frontier Models"><meta property="og:description" content="The Qwen4 lineup, the architecture of Qwen4-35B-A3B, how many months open-weight models trail closed ones, and the scores, prices, licences and local requirements, all from primary sources."><meta property="og:url" content="https://greenit-log.github.io/en/posts/tech/qwen4-open-weight-gap/"><meta property="og:image" content="https://greenit-log.github.io/og/en/tech/qwen4-open-weight-gap.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US"><link rel="alternate" hreflang="en" href="https://greenit-log.github.io/en/posts/tech/qwen4-open-weight-gap/"><link rel="alternate" hreflang="ko" href="https://greenit-log.github.io/posts/tech/qwen4-open-weight-gap/"><link rel="alternate" hreflang="x-default" href="https://greenit-log.github.io/posts/tech/qwen4-open-weight-gap/"><meta property="article:published_time" content="2026-12-07T00:00:00.000Z"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="What the Qwen4 Release Says About the Gap Between Open-Weight and Frontier Models"><meta name="twitter:description" content="The Qwen4 lineup, the architecture of Qwen4-35B-A3B, how many months open-weight models trail closed ones, and the scores, prices, licences and local requirements, all from primary sources."><meta name="twitter:image" content="https://greenit-log.github.io/og/en/tech/qwen4-open-weight-gap.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="greenit" href="/en/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"What the Qwen4 Release Says About the Gap Between Open-Weight and Frontier Models","description":"The Qwen4 lineup, the architecture of Qwen4-35B-A3B, how many months open-weight models trail closed ones, and the scores, prices, licences and local requirements, all from primary sources.","datePublished":"2026-12-07T00:00:00.000Z","dateModified":"2026-12-07T00:00:00.000Z","author":{"@type":"Person","name":"greenit"},"inLanguage":"en","image":"https://greenit-log.github.io/og/en/tech/qwen4-open-weight-gap.png","mainEntityOfPage":"https://greenit-log.github.io/en/posts/tech/qwen4-open-weight-gap/","keywords":"qwen4, open-weights, llm, local-llm, artificial-analysis, licensing"}</script><script>
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/_astro/about.Pekefbfo.css">
+<link rel="stylesheet" href="/_astro/_id_.S1BRs5lF.css">
+<style>.item[data-astro-cid-cgmceoa6]{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center}.has-thumb[data-astro-cid-cgmceoa6]{grid-template-columns:minmax(0,1fr) 228px}.chips[data-astro-cid-cgmceoa6]{display:flex;gap:8px;flex-wrap:wrap}.draft[data-astro-cid-cgmceoa6]{background:var(--warn-bg);color:var(--warn-fg)}.title[data-astro-cid-cgmceoa6]{margin:14px 0 0;font-size:20px;line-height:1.5;font-weight:700;letter-spacing:-.02em;color:var(--grey800)}.desc[data-astro-cid-cgmceoa6]{margin:8px 0 0;font-size:16px;line-height:1.7;color:var(--grey600);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.item[data-astro-cid-cgmceoa6]:hover .title[data-astro-cid-cgmceoa6]{color:var(--grey900);text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:5px}.thumb[data-astro-cid-cgmceoa6]{aspect-ratio:228 / 128;border-radius:12px;overflow:hidden;background:var(--grey100)}.thumb[data-astro-cid-cgmceoa6] img{width:100%;height:100%;object-fit:cover}.thumb[data-astro-cid-cgmceoa6].portrait img{object-fit:contain}@media(max-width:640px){.has-thumb[data-astro-cid-cgmceoa6]{grid-template-columns:minmax(0,1fr) 96px;gap:16px;align-items:start}.thumb[data-astro-cid-cgmceoa6]{aspect-ratio:1;margin-top:38px}.title[data-astro-cid-cgmceoa6]{font-size:18px}.desc[data-astro-cid-cgmceoa6]{font-size:15px}}
+</style></head> <body> <div class="progress" aria-hidden="true" data-astro-cid-mu6cnre2><span data-astro-cid-mu6cnre2></span></div> <script type="module">const r=document.querySelector(".progress span"),s=document.querySelector("[data-article]");if(r&&s){const t=()=>{const e=s.offsetTop,a=e+s.offsetHeight-innerHeight,n=Math.min(1,Math.max(0,(scrollY-e)/Math.max(1,a-e)));r.style.transform=`scaleX(${n})`};addEventListener("scroll",t,{passive:!0}),addEventListener("resize",t),t()}</script>  <header class="header" data-astro-cid-3ef6ksr2> <div class="container inner" data-astro-cid-3ef6ksr2> <a href="/en/" class="logo" aria-label="Home" data-astro-cid-3ef6ksr2> <span class="mark" aria-hidden="true" data-astro-cid-3ef6ksr2></span> greenit </a> <nav class="nav" aria-label="Categories" data-astro-cid-3ef6ksr2> <a href="/en/category/tech/" class="nav-link active" data-astro-cid-3ef6ksr2>Tech</a><a href="/en/category/planning/" class="nav-link" data-astro-cid-3ef6ksr2>Planning</a><a href="/en/category/marketing/" class="nav-link" data-astro-cid-3ef6ksr2>Marketing</a> </nav> <div class="actions" data-astro-cid-3ef6ksr2> <a href="/en/about/" class="btn primary" data-astro-cid-3ef6ksr2>About</a> <a href="/posts/tech/qwen4-open-weight-gap/" class="lang-btn" hreflang="ko" aria-label="한국어로 보기" title="한국어로 보기" data-astro-cid-3ef6ksr2>KO</a> <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode" data-astro-cid-3ef6ksr2> <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" data-astro-cid-3ef6ksr2><circle cx="12" cy="12" r="4" data-astro-cid-3ef6ksr2></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" data-astro-cid-3ef6ksr2></path></svg> <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" data-astro-cid-3ef6ksr2><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" data-astro-cid-3ef6ksr2></path></svg> </button> <a href="/en/search/" class="icon-btn" aria-label="Search" data-astro-cid-3ef6ksr2> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" data-astro-cid-3ef6ksr2><circle cx="11" cy="11" r="7" data-astro-cid-3ef6ksr2></circle><path d="m20 20-3.5-3.5" data-astro-cid-3ef6ksr2></path></svg> </a> <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-astro-cid-3ef6ksr2> <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" data-astro-cid-3ef6ksr2><path d="M4 7h16M4 12h16M4 17h16" data-astro-cid-3ef6ksr2></path></svg> </button> </div> </div> <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile menu" hidden data-astro-cid-3ef6ksr2> <div class="container" data-astro-cid-3ef6ksr2> <a href="/en/category/tech/" data-astro-cid-3ef6ksr2>Tech</a><a href="/en/category/planning/" data-astro-cid-3ef6ksr2>Planning</a><a href="/en/category/marketing/" data-astro-cid-3ef6ksr2>Marketing</a> <a href="/en/about/" data-astro-cid-3ef6ksr2>About</a> <a href="/posts/tech/qwen4-open-weight-gap/" hreflang="ko" class="lang-row" data-astro-cid-3ef6ksr2>한국어</a> </div> </nav> </header> <script type="module">const d=document.querySelector(".theme-btn");d?.addEventListener("click",()=>{const e=document.documentElement,t=(e.dataset.theme??(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark"?"light":"dark";e.dataset.theme=t;try{localStorage.setItem("theme",t)}catch{}window.dispatchEvent(new CustomEvent("themechange",{detail:t}))});const n=document.querySelector(".menu-btn"),c=document.getElementById("mobile-menu");n?.addEventListener("click",()=>{const e=n.getAttribute("aria-expanded")==="true";n.setAttribute("aria-expanded",String(!e)),c&&(c.hidden=e)});</script>  <main>   <article class="container article" data-article data-astro-cid-mlqvxohi> <div class="side-toc" data-astro-cid-mlqvxohi><div class="sticky" data-astro-cid-mlqvxohi><nav class="toc side" aria-label="Contents" data-astro-cid-6t6zfk7k><p class="label" data-astro-cid-6t6zfk7k>Contents</p><ul data-astro-cid-6t6zfk7k><li class="d2" data-astro-cid-6t6zfk7k><a href="#1-the-qwen4-lineup" data-toc="1-the-qwen4-lineup" data-astro-cid-6t6zfk7k>1. The Qwen4 lineup</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#2-reading-the-qwen4-35b-a3b-architecture" data-toc="2-reading-the-qwen4-35b-a3b-architecture" data-astro-cid-6t6zfk7k>2. Reading the Qwen4-35B-A3B architecture</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#21-the-name-says-35b-the-download-is-bigger" data-toc="21-the-name-says-35b-the-download-is-bigger" data-astro-cid-6t6zfk7k>2.1 The name says 35B; the download is bigger</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#22-layer-layout-three-gated-deltanet-layers-plus-one-sparse-attention-layer" data-toc="22-layer-layout-three-gated-deltanet-layers-plus-one-sparse-attention-layer" data-astro-cid-6t6zfk7k>2.2 Layer layout: three Gated DeltaNet layers plus one Sparse Attention layer</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#23-moe-8-of-256-plus-1" data-toc="23-moe-8-of-256-plus-1" data-astro-cid-6t6zfk7k>2.3 MoE: 8 of 256, plus 1</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#24-the-n-gram-embedding-ple-and-mtp" data-toc="24-the-n-gram-embedding-ple-and-mtp" data-astro-cid-6t6zfk7k>2.4 The n-gram embedding (PLE) and MTP</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#25-reading-the-official-benchmarks-carefully" data-toc="25-reading-the-official-benchmarks-carefully" data-astro-cid-6t6zfk7k>2.5 Reading the official benchmarks carefully</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#3-how-many-months-behind-is-open-weight" data-toc="3-how-many-months-behind-is-open-weight" data-astro-cid-6t6zfk7k>3. How many months behind is open-weight?</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#31-how-raschka-measured-it" data-toc="31-how-raschka-measured-it" data-astro-cid-6t6zfk7k>3.1 How Raschka measured it</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#32-the-result-2-to-6-months-at-launch" data-toc="32-the-result-2-to-6-months-at-launch" data-astro-cid-6t6zfk7k>3.2 The result: 2 to 6 months at launch</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#33-other-estimates" data-toc="33-other-estimates" data-astro-cid-6t6zfk7k>3.3 Other estimates</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#4-scores-and-prices-together" data-toc="4-scores-and-prices-together" data-astro-cid-6t6zfk7k>4. Scores and prices together</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#41-what-intelligence-index-v502-measures" data-toc="41-what-intelligence-index-v502-measures" data-astro-cid-6t6zfk7k>4.1 What Intelligence Index v5.0.2 measures</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#42-scores-65-for-the-top-closed-model-47-for-the-top-open-weight" data-toc="42-scores-65-for-the-top-closed-model-47-for-the-top-open-weight" data-astro-cid-6t6zfk7k>4.2 Scores: 65 for the top closed model, 47 for the top open-weight</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#43-price-40-versus-036-per-million-output-tokens" data-toc="43-price-40-versus-036-per-million-output-tokens" data-astro-cid-6t6zfk7k>4.3 Price: $40 versus $0.36 per million output tokens</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#44-putting-the-two-axes-together" data-toc="44-putting-the-two-axes-together" data-astro-cid-6t6zfk7k>4.4 Putting the two axes together</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#5-what-to-check-in-the-licence" data-toc="5-what-to-check-in-the-licence" data-astro-cid-6t6zfk7k>5. What to check in the licence</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#6-running-qwen4-35b-a3b-on-a-mac" data-toc="6-running-qwen4-35b-a3b-on-a-mac" data-astro-cid-6t6zfk7k>6. Running Qwen4-35B-A3B on a Mac</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#61-how-much-memory-it-needs" data-toc="61-how-much-memory-it-needs" data-astro-cid-6t6zfk7k>6.1 How much memory it needs</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#62-commands-to-run-it" data-toc="62-commands-to-run-it" data-astro-cid-6t6zfk7k>6.2 Commands to run it</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#63-for-comparison-running-the-top-open-weight-model-yourself" data-toc="63-for-comparison-running-the-top-open-weight-model-yourself" data-astro-cid-6t6zfk7k>6.3 For comparison: running the top open-weight model yourself</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#7-is-the-gap-closing-three-views" data-toc="7-is-the-gap-closing-three-views" data-astro-cid-6t6zfk7k>7. Is the gap closing? Three views</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#8-what-i-think-as-a-developer" data-toc="8-what-i-think-as-a-developer" data-astro-cid-6t6zfk7k>8. What I think as a developer</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#further-reading" data-toc="further-reading" data-astro-cid-6t6zfk7k>Further reading</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#sources" data-toc="sources" data-astro-cid-6t6zfk7k>Sources</a></li></ul></nav><script type="module">const c=[...document.querySelectorAll(".toc.side a[data-toc]")],s=c.map(t=>document.getElementById(t.dataset.toc??"")).filter(t=>!!t),o=()=>{let t="";for(const e of s)e.getBoundingClientRect().top<120&&(t=e.id);c.forEach(e=>e.classList.toggle("active",e.dataset.toc===t))};s.length&&(addEventListener("scroll",o,{passive:!0}),o());</script></div></div> <header class="head" data-astro-cid-mlqvxohi> <h1 class="title" data-astro-cid-mlqvxohi>What the Qwen4 Release Says About the Gap Between Open-Weight and Frontier Models</h1> <div class="chips" data-astro-cid-mlqvxohi> <a href="/en/category/tech/" class="chip accent" data-astro-cid-mlqvxohi>Tech</a> <a href="/en/tags/qwen4/" class="chip" data-astro-cid-mlqvxohi>#qwen4</a><a href="/en/tags/open-weights/" class="chip" data-astro-cid-mlqvxohi>#open-weights</a><a href="/en/tags/llm/" class="chip" data-astro-cid-mlqvxohi>#llm</a><a href="/en/tags/local-llm/" class="chip" data-astro-cid-mlqvxohi>#local-llm</a><a href="/en/tags/artificial-analysis/" class="chip" data-astro-cid-mlqvxohi>#artificial-analysis</a><a href="/en/tags/licensing/" class="chip" data-astro-cid-mlqvxohi>#licensing</a> </div> <div class="author" data-astro-cid-mlqvxohi> <p class="name" data-astro-cid-mlqvxohi>greenit</p> <p class="date" data-astro-cid-mlqvxohi> <time datetime="2026-12-07T00:00:00.000Z" data-astro-cid-mlqvxohi>December 7, 2026</time>   · 17 min read </p> </div> </header>  <div class="cover" data-astro-cid-mlqvxohi><img src="/_astro/chart-score-price.ClTGrp1y_Z1fcYP7.webp" srcset="/_astro/chart-score-price.ClTGrp1y_2jIu8m.webp 700w, /_astro/chart-score-price.ClTGrp1y_1ujPYU.webp 1400w" alt="What the Qwen4 Release Says About the Gap Between Open-Weight and Frontier Models" sizes="(max-width: 768px) 100vw, 700px" data-astro-cid-mlqvxohi="true" loading="lazy" decoding="async" fetchpriority="auto" width="2400" height="1640"></div>   <div class="inline-toc" data-astro-cid-mlqvxohi><details class="toc inline" data-astro-cid-6t6zfk7k><summary data-astro-cid-6t6zfk7k>Contents <span data-astro-cid-6t6zfk7k>10 sections</span></summary><ul data-astro-cid-6t6zfk7k><li class="d2" data-astro-cid-6t6zfk7k><a href="#1-the-qwen4-lineup" data-astro-cid-6t6zfk7k>1. The Qwen4 lineup</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#2-reading-the-qwen4-35b-a3b-architecture" data-astro-cid-6t6zfk7k>2. Reading the Qwen4-35B-A3B architecture</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#21-the-name-says-35b-the-download-is-bigger" data-astro-cid-6t6zfk7k>2.1 The name says 35B; the download is bigger</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#22-layer-layout-three-gated-deltanet-layers-plus-one-sparse-attention-layer" data-astro-cid-6t6zfk7k>2.2 Layer layout: three Gated DeltaNet layers plus one Sparse Attention layer</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#23-moe-8-of-256-plus-1" data-astro-cid-6t6zfk7k>2.3 MoE: 8 of 256, plus 1</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#24-the-n-gram-embedding-ple-and-mtp" data-astro-cid-6t6zfk7k>2.4 The n-gram embedding (PLE) and MTP</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#25-reading-the-official-benchmarks-carefully" data-astro-cid-6t6zfk7k>2.5 Reading the official benchmarks carefully</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#3-how-many-months-behind-is-open-weight" data-astro-cid-6t6zfk7k>3. How many months behind is open-weight?</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#31-how-raschka-measured-it" data-astro-cid-6t6zfk7k>3.1 How Raschka measured it</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#32-the-result-2-to-6-months-at-launch" data-astro-cid-6t6zfk7k>3.2 The result: 2 to 6 months at launch</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#33-other-estimates" data-astro-cid-6t6zfk7k>3.3 Other estimates</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#4-scores-and-prices-together" data-astro-cid-6t6zfk7k>4. Scores and prices together</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#41-what-intelligence-index-v502-measures" data-astro-cid-6t6zfk7k>4.1 What Intelligence Index v5.0.2 measures</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#42-scores-65-for-the-top-closed-model-47-for-the-top-open-weight" data-astro-cid-6t6zfk7k>4.2 Scores: 65 for the top closed model, 47 for the top open-weight</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#43-price-40-versus-036-per-million-output-tokens" data-astro-cid-6t6zfk7k>4.3 Price: $40 versus $0.36 per million output tokens</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#44-putting-the-two-axes-together" data-astro-cid-6t6zfk7k>4.4 Putting the two axes together</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#5-what-to-check-in-the-licence" data-astro-cid-6t6zfk7k>5. What to check in the licence</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#6-running-qwen4-35b-a3b-on-a-mac" data-astro-cid-6t6zfk7k>6. Running Qwen4-35B-A3B on a Mac</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#61-how-much-memory-it-needs" data-astro-cid-6t6zfk7k>6.1 How much memory it needs</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#62-commands-to-run-it" data-astro-cid-6t6zfk7k>6.2 Commands to run it</a></li><li class="d3" data-astro-cid-6t6zfk7k><a href="#63-for-comparison-running-the-top-open-weight-model-yourself" data-astro-cid-6t6zfk7k>6.3 For comparison: running the top open-weight model yourself</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#7-is-the-gap-closing-three-views" data-astro-cid-6t6zfk7k>7. Is the gap closing? Three views</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#8-what-i-think-as-a-developer" data-astro-cid-6t6zfk7k>8. What I think as a developer</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#further-reading" data-astro-cid-6t6zfk7k>Further reading</a></li><li class="d2" data-astro-cid-6t6zfk7k><a href="#sources" data-astro-cid-6t6zfk7k>Sources</a></li></ul></details></div> <div class="prose" data-astro-cid-mlqvxohi> <p>Alibaba released Qwen4.
+And the best-performing model in Qwen4 can’t be downloaded.</p>
+<p>The same week, Sebastian Raschka published a short analysis titled “How far behind are open-weight models?”<sup><a href="#user-content-fn-raschka-gap" id="user-content-fnref-raschka-gap" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup>
+Put the two together and the question narrows to one.</p>
+<p><strong>Choosing an open-weight model today — what do you get, and what do you give up?</strong></p>
+<p>This post works through five things to answer that: the Qwen4 lineup, the architecture of Qwen4-35B-A3B, the size of the gap, scores and prices, and licences and runtime requirements.
+Every figure was checked on 7 December 2026 against primary sources: official announcements, model cards, official price pages, and Artificial Analysis’s own pages.</p>
+<h2 id="1-the-qwen4-lineup">1. The Qwen4 lineup</h2>
+<figure class="figure"><img alt="Alibaba Cloud&amp;#x27;s press release announcing Qwen4-Max" title="The Alibaba Cloud press release (16 Nov 2026) · via alibabacloud.com" loading="lazy" decoding="async" fetchpriority="auto" width="1880" height="560" src="/_astro/alibaba-press.D-AYXMa2_Z26Qn5A.webp" ><figcaption>The Alibaba Cloud press release (16 Nov 2026) · via alibabacloud.com</figcaption></figure>
+<p>Qwen4 arrived in two stages.</p>
+<p>First, on 16 November, the flagship <strong>Qwen4-Max</strong>.<sup><a href="#user-content-fn-qwen-max" id="user-content-fnref-qwen-max" data-footnote-ref="" aria-describedby="footnote-label">2</a></sup>
+2.4 trillion total parameters, one million tokens of context, image input.
+The press release says “Available now on QwenCloud via the Token Plan and API.”
+It says nothing about releasing the weights.</p>
+<p>Then, on 3–4 December, the open-weight <strong>Qwen4-35B-A3B</strong> appeared on Hugging Face.<sup><a href="#user-content-fn-qwen-card" id="user-content-fnref-qwen-card" data-footnote-ref="" aria-describedby="footnote-label">3</a></sup><sup><a href="#user-content-fn-hf-blog" id="user-content-fnref-hf-blog" data-footnote-ref="" aria-describedby="footnote-label">4</a></sup>
+The licence is Apache-2.0.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Released</th>
+<th>Size</th>
+<th>Weights</th>
+<th>API price (per 1M tokens, in/out)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen4-Max</td>
+<td>16 Nov 2026</td>
+<td>2.4T total</td>
+<td>Closed (API only)</td>
+<td>$1.5 / $4.5</td>
+</tr>
+<tr>
+<td>Qwen4-35B-A3B</td>
+<td>3–4 Dec 2026</td>
+<td>35B total, 3B active (+20B n-gram, 2B MTP)</td>
+<td>Open, Apache-2.0</td>
+<td>$0.06 / $0.36</td>
+</tr>
+</tbody>
+</table>
+<p>Other sizes like 27B, Plus and Flash haven’t appeared yet.
+The press release promised that “open-weight, smaller-scale models from the Qwen4 series will soon be released.”
+The Hugging Face transformers docs even carry the name <code>Qwen/Qwen4-27B</code> in an example.<sup><a href="#user-content-fn-transformers-doc" id="user-content-fnref-transformers-doc" data-footnote-ref="" aria-describedby="footnote-label">5</a></sup>
+Parts of the community said the 27B release was cancelled; I couldn’t find a primary source for that.</p>
+<p><strong>So Qwen’s best model is now API-only, and what you can download is one tier down.</strong>
+Against the impression that Chinese models are open-weight, the top model is often kept closed.
+Z.AI’s GLM-5.4, released around the same time, also didn’t publish weights.<sup><a href="#user-content-fn-aa-glm54" id="user-content-fnref-aa-glm54" data-footnote-ref="" aria-describedby="footnote-label">6</a></sup></p>
+<h2 id="2-reading-the-qwen4-35b-a3b-architecture">2. Reading the Qwen4-35B-A3B architecture</h2>
+<figure class="figure"><img alt="The Qwen4-35B-A3B model card on Hugging Face" title="The Qwen4-35B-A3B model card, licence apache-2.0, showing 57B params by Safetensors · via huggingface.co" loading="lazy" decoding="async" fetchpriority="auto" width="2200" height="1000" src="/_astro/hf-card.Br4FGmv7_XPEvO.webp" ><figcaption>The Qwen4-35B-A3B model card, licence apache-2.0, showing 57B params by Safetensors · via huggingface.co</figcaption></figure>
+<h3 id="21-the-name-says-35b-the-download-is-bigger">2.1 The name says 35B; the download is bigger</h3>
+<p>The model card puts the size like this.</p>
+<blockquote>
+<p>Number of Parameters: 35B with 3B activated, plus 20B n-gram embedding and 2B MTP</p>
+</blockquote>
+<p>The 35B in the name counts the body only.
+Add the 20B n-gram embedding table and the 2B MTP and the weights you actually download come to about 57B.
+Raschka noted that “35B may be a bit misleading.”<sup><a href="#user-content-fn-raschka-qwen4" id="user-content-fnref-raschka-qwen4" data-footnote-ref="" aria-describedby="footnote-label">7</a></sup></p>
+<p>That difference matters when calculating memory. Section 6 comes back to it.</p>
+<h3 id="22-layer-layout-three-gated-deltanet-layers-plus-one-sparse-attention-layer">2.2 Layer layout: three Gated DeltaNet layers plus one Sparse Attention layer</h3>
+<p>The text decoder has 40 layers.
+<strong>The same block of four repeats ten times</strong>: three Gated DeltaNet layers then one Qwen Sparse Attention (QSA) layer.<sup><a href="#user-content-fn-hf-blog" id="user-content-fnref-hf-blog-2" data-footnote-ref="" aria-describedby="footnote-label">4</a></sup></p>
+<div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.7imk6.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#24292e;--1:#e1e4e8">[Gated DeltaNet -> MoE] x3</span></div></div><div class="ec-line"><div class="code"><span style="--0:#24292e;--1:#e1e4e8">[Qwen Sparse Attention -> MoE] x1</span></div></div><div class="ec-line"><div class="code"><span style="--0:#24292e;--1:#e1e4e8">──────────────── the four above, repeated 10 times = 40 layers</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="[Gated DeltaNet -> MoE] x3[Qwen Sparse Attention -> MoE] x1──────────────── the four above, repeated 10 times = 40 layers"><div></div></button></div></figure></div>
+<ul>
+<li><strong>Gated DeltaNet</strong>: a linear-attention family that updates a fixed-size memory as each token is read. The cache doesn’t grow much as context gets longer.</li>
+<li><strong>QSA</strong>: lets the current token look back at individual past tokens. Tokens are grouped in fours, and one query sees up to 512 groups (about 2,048 tokens).</li>
+</ul>
+<p>Per Raschka, the previous generation Qwen3.6-35B-A3B also had 30 of its 40 layers as Gated DeltaNet, and the key change is that the other 10 went from full attention to QSA.<sup><a href="#user-content-fn-raschka-qwen4" id="user-content-fnref-raschka-qwen4-2" data-footnote-ref="" aria-describedby="footnote-label">7</a></sup>
+The way a million tokens of context is handled, in other words, settled on “most of it as summarised memory, with a selected few looked at directly” rather than “look at every token.”</p>
+<h3 id="23-moe-8-of-256-plus-1">2.3 MoE: 8 of 256, plus 1</h3>
+<p>The MoE in each layer picks 8 of 256 experts per token and always uses one shared expert.<sup><a href="#user-content-fn-qwen-card" id="user-content-fnref-qwen-card-2" data-footnote-ref="" aria-describedby="footnote-label">3</a></sup>
+So of the 35B total, about 3B actually does the work for any one token.
+The Hugging Face blog puts the active parameters at “about 3.8B,” which looks like a difference in what is counted.</p>
+<h3 id="24-the-n-gram-embedding-ple-and-mtp">2.4 The n-gram embedding (PLE) and MTP</h3>
+<p>The second decoder layer carries a large table called <strong>PLE (Per-Layer N-gram Embedding)</strong>.
+Per the Hugging Face blog it is 20.5B parameters, and each token reads only 16 rows from it.<sup><a href="#user-content-fn-hf-blog" id="user-content-fnref-hf-blog-3" data-footnote-ref="" aria-describedby="footnote-label">4</a></sup></p>
+<p>Because it is a table lookup rather than computation, putting the table on the SSD instead of in memory came up immediately.
+Raschka measured llama.cpp’s <code>--lazy-mode on</code>, which does exactly that: peak RAM dropped by about 10.9GiB and generation slowed by 3.5–5%.<sup><a href="#user-content-fn-raschka-qwen4" id="user-content-fnref-raschka-qwen4-3" data-footnote-ref="" aria-describedby="footnote-label">7</a></sup></p>
+<p><strong>MTP (Multi-Token Prediction)</strong> is a single layer that guesses several next tokens ahead.
+It feeds speculative decoding, where the main model verifies the guesses.
+The Hugging Face blog reports a 22% speed-up on Apple Silicon M5 at 4-bit with a 3-token draft.<sup><a href="#user-content-fn-hf-blog" id="user-content-fnref-hf-blog-4" data-footnote-ref="" aria-describedby="footnote-label">4</a></sup></p>
+<h3 id="25-reading-the-official-benchmarks-carefully">2.5 Reading the official benchmarks carefully</h3>
+<figure class="figure"><img alt="The official Qwen4-35B-A3B benchmark chart" title="The official benchmark chart from the Qwen4-35B-A3B model card · via Qwen (Hugging Face model card)" loading="lazy" decoding="async" fetchpriority="auto" width="2000" height="1333" src="/_astro/qwen-benchmark.CovKxmBJ_2esouM.webp" ><figcaption>The official benchmark chart from the Qwen4-35B-A3B model card · via Qwen (Hugging Face model card)</figcaption></figure>
+<p>The official chart compares only against Qwen’s own models (Qwen3.8-Flash-Next, Qwen3.8-27B) and Inkling2 Mini.
+No closed models like Claude, GPT or Gemini.
+And it doesn’t win everywhere: GPQA is 86.9, tied for last among those compared, and Terminal Bench 4.1 is 21.2, below Qwen3.8-Flash-Next’s 24.2.</p>
+<p><strong>The official chart shows where it sits within its own weight class. It doesn’t answer how far it is from the frontier.</strong>
+For that question you need the material in section 3.</p>
+<h2 id="3-how-many-months-behind-is-open-weight">3. How many months behind is open-weight?</h2>
+<h3 id="31-how-raschka-measured-it">3.1 How Raschka measured it</h3>
+<p>Raschka used Artificial Analysis’s <strong>Progress Index v1</strong>.<sup><a href="#user-content-fn-raschka-gap" id="user-content-fnref-raschka-gap-2" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup>
+His reason: in the commonly used Intelligence Index, “the evaluations it uses change between versions,” which makes comparison over time hard.</p>
+<p>Progress Index uses item response theory (IRT) to estimate model ability and question difficulty together, so the scale stays comparable over time.<sup><a href="#user-content-fn-aa-progress" id="user-content-fnref-aa-progress" data-footnote-ref="" aria-describedby="footnote-label">8</a></sup>
+It anchors o3-mini (high) at 220 and GPT-5.5 (xhigh) at 320.</p>
+<p>The measurement is simple.
+Take the day an open-weight model’s weights were published, find the day a publicly available closed model first reached the same score, and count the days between.</p>
+<h3 id="32-the-result-2-to-6-months-at-launch">3.2 The result: 2 to 6 months at launch</h3>
+<figure class="figure"><img alt="The launch gap for each open-weight model" title="Launch gap in days — Kimi K3.1 Pro 64, Llama 3.1 405B 71, Kimi K3 95, DeepSeek-R1 130, Amazon Ergo 175. Source: Sebastian Raschka, 3 Dec 2026. Chart by greenit_, labelled in Korean" loading="lazy" decoding="async" fetchpriority="auto" width="2400" height="1120" src="/_astro/chart-lag.Y1VKkUc4_LXbTE.webp" ><figcaption>Launch gap in days — Kimi K3.1 Pro 64, Llama 3.1 405B 71, Kimi K3 95, DeepSeek-R1 130, Amazon Ergo 175. Source: Sebastian Raschka, 3 Dec 2026. Chart by greenit_, labelled in Korean</figcaption></figure>
+<p>As of 3 December 2026 the numbers are these.<sup><a href="#user-content-fn-raschka-gap" id="user-content-fnref-raschka-gap-3" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Model</th>
+<th>Progress Index</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top closed</td>
+<td>Claude Fable 5.2</td>
+<td>368</td>
+<td></td>
+</tr>
+<tr>
+<td>Top open-weight</td>
+<td>Kimi K3.1 Pro</td>
+<td>337</td>
+<td>64 days behind as of its weight release (4 Nov)</td>
+</tr>
+<tr>
+<td>Top US open-weight</td>
+<td>Amazon Ergo</td>
+<td>323</td>
+<td>175 days behind as of its weight release (1 Dec)</td>
+</tr>
+</tbody>
+</table>
+<p>The launch gaps for earlier notable open-weight models were 71 days for Llama 3.1 405B, 130 for DeepSeek-R1 and 95 for Kimi K3.
+Raschka’s conclusion is “roughly 2 to 6 months behind at launch.”
+On this index, the top Chinese open-weight model and the top US one are also about three months apart.</p>
+<p>He attaches a caveat.</p>
+<blockquote>
+<p>Labs may have reached these scores earlier with private models.</p>
+</blockquote>
+<p>Counting internal versions of closed models, in other words, the real gap could be larger.</p>
+<h3 id="33-other-estimates">3.3 Other estimates</h3>
+<ul>
+<li>Epoch AI estimated that since January 2026 the top open model has trailed by an average of <strong>four months</strong> (29 May 2026).<sup><a href="#user-content-fn-epoch-gap" id="user-content-fnref-epoch-gap" data-footnote-ref="" aria-describedby="footnote-label">9</a></sup></li>
+<li>Looking at cyber capability alone, the same Epoch AI put the gap at <strong>six to seven months</strong> (16 Oct 2026).<sup><a href="#user-content-fn-epoch-cyber" id="user-content-fnref-epoch-cyber" data-footnote-ref="" aria-describedby="footnote-label">10</a></sup></li>
+<li>The Register covered Raschka’s analysis under the headline that Chinese open-weight models are “now about six months behind the leaders.”<sup><a href="#user-content-fn-register" id="user-content-fnref-register" data-footnote-ref="" aria-describedby="footnote-label">11</a></sup></li>
+</ul>
+<p>Depending on the index and the domain it swings between two and seven months.
+<strong>“Open-weight is a few months behind” is true; exactly how many months depends on what you measure with.</strong></p>
+<h2 id="4-scores-and-prices-together">4. Scores and prices together</h2>
+<h3 id="41-what-intelligence-index-v502-measures">4.1 What Intelligence Index v5.0.2 measures</h3>
+<p>For comparing performance right now, Artificial Analysis’s Intelligence Index is the tool.
+v5.0.2 weights four domains at 25% each across nine evaluations.<sup><a href="#user-content-fn-aa-method" id="user-content-fnref-aa-method" data-footnote-ref="" aria-describedby="footnote-label">12</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Evaluations (weight)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Knowledge work</td>
+<td>AA-Briefcase v1.1 (15%), AutomationBench-AA (5%), GDP.pdf (5%)</td>
+</tr>
+<tr>
+<td>Coding</td>
+<td>FrontierCode-AA 2.0 (15%), Terminal-Bench 4.1 (10%)</td>
+</tr>
+<tr>
+<td>Science</td>
+<td>Terminal-Bench-Science 0.1 (15%), CritPt v2 Hard (10%)</td>
+</tr>
+<tr>
+<td>General</td>
+<td>AA-Omniscience v1.1 (15%), HLE-Diamond (10%)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-scores-65-for-the-top-closed-model-47-for-the-top-open-weight">4.2 Scores: 65 for the top closed model, 47 for the top open-weight</h3>
+<figure class="figure"><img alt="Intelligence Index scores compared" title="Intelligence Index v5.0.2 scores: top closed models at 65, 62, 62 and 59, Kimi K3.1 Pro at 47, Qwen4-Max at 43, Qwen4-35B-A3B at 25. Blue is closed weights, green open. Source: Artificial Analysis, 7 Dec 2026. Chart by greenit_, labelled in Korean" loading="lazy" decoding="async" fetchpriority="auto" width="2400" height="1720" src="/_astro/chart-index.ByGRSHFR_ZVJJkc.webp" ><figcaption>Intelligence Index v5.0.2 scores: top closed models at 65, 62, 62 and 59, Kimi K3.1 Pro at 47, Qwen4-Max at 43, Qwen4-35B-A3B at 25. Blue is closed weights, green open. Source: Artificial Analysis, 7 Dec 2026. Chart by greenit_, labelled in Korean</figcaption></figure>
+<p>There is a gap of more than 12 points between the top four closed models (65, 62, 62, 59) and the top open-weight model, Kimi K3.1 Pro (47).
+Qwen4-35B-A3B is at 25. With 3B active parameters, it isn’t positioned to take on the frontier in this table.</p>
+<p>Worth noting is Qwen4-Max at 43.
+<strong>Alibaba’s closed flagship scores below Kimi K3.1 Pro, the top open-weight model.</strong></p>
+<h3 id="43-price-40-versus-036-per-million-output-tokens">4.3 Price: $40 versus $0.36 per million output tokens</h3>
+<figure class="figure"><img alt="Output token prices compared" title="Official API price per million output tokens: Claude Fable 5.2 $40, Kimi K3.1 Pro $10, Qwen4-35B-A3B $0.36. Source: Artificial Analysis (official prices), 7 Dec 2026. Chart by greenit_, labelled in Korean" loading="lazy" decoding="async" fetchpriority="auto" width="2400" height="1720" src="/_astro/chart-price.BmLRpych_Z1pRUI1.webp" ><figcaption>Official API price per million output tokens: Claude Fable 5.2 $40, Kimi K3.1 Pro $10, Qwen4-35B-A3B $0.36. Source: Artificial Analysis (official prices), 7 Dec 2026. Chart by greenit_, labelled in Korean</figcaption></figure>
+<p>Checked again against the official price pages, three models come out like this.<sup><a href="#user-content-fn-price-claude" id="user-content-fnref-price-claude" data-footnote-ref="" aria-describedby="footnote-label">13</a></sup><sup><a href="#user-content-fn-price-kimi" id="user-content-fnref-price-kimi" data-footnote-ref="" aria-describedby="footnote-label">14</a></sup><sup><a href="#user-content-fn-price-qwen" id="user-content-fnref-price-qwen" data-footnote-ref="" aria-describedby="footnote-label">15</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Input</th>
+<th>Output</th>
+<th>Cached input</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Fable 5.2</td>
+<td>$8</td>
+<td>$40</td>
+<td>$0.20</td>
+</tr>
+<tr>
+<td>Kimi K3.1 Pro</td>
+<td>$2</td>
+<td>$10</td>
+<td>$0.20</td>
+</tr>
+<tr>
+<td>Qwen4-35B-A3B (Singapore)</td>
+<td>$0.06</td>
+<td>$0.36</td>
+<td>$0.003</td>
+</tr>
+</tbody>
+</table>
+<p>On output, Fable 5.2 is 4x Kimi K3.1 Pro and about 111x Qwen4-35B-A3B.
+On cached input, Fable 5.2 and Kimi K3.1 Pro are both $0.20.
+For agent-style work that reads the same context over and over, the real cost difference can be smaller than the list prices suggest.</p>
+<h3 id="44-putting-the-two-axes-together">4.4 Putting the two axes together</h3>
+<figure class="figure"><img alt="A scatter of score against price" title="Intelligence Index on the vertical axis, output price on a log scale horizontally; the models line up almost diagonally. Source: Artificial Analysis, 7 Dec 2026. Chart by greenit_, labelled in Korean" loading="lazy" decoding="async" fetchpriority="auto" width="2400" height="1640" src="/_astro/chart-score-price.ClTGrp1y_Z1fcYP7.webp" ><figcaption>Intelligence Index on the vertical axis, output price on a log scale horizontally; the models line up almost diagonally. Source: Artificial Analysis, 7 Dec 2026. Chart by greenit_, labelled in Korean</figcaption></figure>
+<p>Put score and price on one plane and the models line up almost diagonally from bottom left to top right.
+Higher price, higher score, and the open-weight models fill the bottom-left stretch of that line.</p>
+<p><strong>Open weights don’t buy the same score more cheaply. They offer the lower score band far more cheaply.</strong>
+Not “frontier performance for free” but “the frontier of a few months ago at a far lower price.”</p>
+<h2 id="5-what-to-check-in-the-licence">5. What to check in the licence</h2>
+<p>Under the same label “open weights,” the terms differ quite a lot.
+Which is why the text itself needs reading before it goes into a service.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Licence</th>
+<th>Clause to check for commercial use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen4-35B-A3B</td>
+<td>Apache-2.0</td>
+<td>No additional restriction</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash</td>
+<td>MIT</td>
+<td>No additional restriction</td>
+</tr>
+<tr>
+<td>GLM-5.3-Flash</td>
+<td>MIT</td>
+<td>No additional restriction</td>
+</tr>
+<tr>
+<td>Kimi K3.1 Pro</td>
+<td>Kimi K3.1-Pro License (an MIT variant)</td>
+<td>A separate agreement if model-as-a-service revenue passes $20m for 12 consecutive months. Products over 100m monthly users or $20m monthly revenue must display “Kimi K3.1-Pro” on screen<sup><a href="#user-content-fn-lic-kimi" id="user-content-fnref-lic-kimi" data-footnote-ref="" aria-describedby="footnote-label">16</a></sup></td>
+</tr>
+<tr>
+<td>Amazon Ergo</td>
+<td>Amazon Ergo Open-Weights License</td>
+<td>Comply with the acceptable use policy (AUP); separate agreement above $20m MaaS revenue; no reverse-engineering the training data; not for under-18s<sup><a href="#user-content-fn-lic-ergo" id="user-content-fnref-lic-ergo" data-footnote-ref="" aria-describedby="footnote-label">17</a></sup></td>
+</tr>
+<tr>
+<td>GLM-5.3 (flagship)</td>
+<td>GLM-5.3 License</td>
+<td>A Z.AI security review above $10bn MaaS revenue<sup><a href="#user-content-fn-lic-glm" id="user-content-fnref-lic-glm" data-footnote-ref="" aria-describedby="footnote-label">18</a></sup></td>
+</tr>
+</tbody>
+</table>
+<p>Most individual developers and startups won’t hit the revenue thresholds.
+But a clause that <strong>restricts the use itself</strong>, like Ergo’s AUP, applies regardless of size.
+Especially for high-risk uses under the EU AI Act, or decisions of consequence without human oversight, read the text first.</p>
+<h2 id="6-running-qwen4-35b-a3b-on-a-mac">6. Running Qwen4-35B-A3B on a Mac</h2>
+<figure class="figure"><img alt="MacBook Pro 16-inch" title="MacBook Pro (16-inch, M4 Pro) · AzureSaturn, CC0 (Wikimedia Commons)" loading="lazy" decoding="async" fetchpriority="auto" width="1920" height="1440" src="/_astro/macbook-pro.BDhL_OHO_ZpPHPy.webp" ><figcaption>MacBook Pro (16-inch, M4 Pro) · AzureSaturn, CC0 (Wikimedia Commons)</figcaption></figure>
+<h3 id="61-how-much-memory-it-needs">6.1 How much memory it needs</h3>
+<figure class="figure"><img alt="The Qwen4-35B-A3B page in LM Studio" title="The LM Studio model page, showing minimum system memory of 22 GB · via lmstudio.ai" loading="lazy" decoding="async" fetchpriority="auto" width="1460" height="1600" src="/_astro/lmstudio.D9Wo9ETb_1tjz23.webp" ><figcaption>The LM Studio model page, showing minimum system memory of 22 GB · via lmstudio.ai</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>How you run it</th>
+<th>File size / memory needed</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LM Studio</td>
+<td>21.5GB download, 22GB minimum memory</td>
+<td>LM Studio<sup><a href="#user-content-fn-lmstudio" id="user-content-fnref-lmstudio" data-footnote-ref="" aria-describedby="footnote-label">19</a></sup></td>
+</tr>
+<tr>
+<td>llama.cpp GGUF Q4_K_M</td>
+<td>32.9GB (+1.09GB MTP)</td>
+<td>ggml-org<sup><a href="#user-content-fn-ggml" id="user-content-fnref-ggml" data-footnote-ref="" aria-describedby="footnote-label">20</a></sup></td>
+</tr>
+<tr>
+<td>Ollama <code>qwen4:35b-a3b-q4_K_M</code></td>
+<td>37GB</td>
+<td>Ollama<sup><a href="#user-content-fn-ollama" id="user-content-fnref-ollama" data-footnote-ref="" aria-describedby="footnote-label">21</a></sup></td>
+</tr>
+<tr>
+<td>Unsloth 4-bit (n-gram table on SSD)</td>
+<td>21–25GB</td>
+<td>Unsloth docs<sup><a href="#user-content-fn-unsloth" id="user-content-fnref-unsloth" data-footnote-ref="" aria-describedby="footnote-label">22</a></sup></td>
+</tr>
+</tbody>
+</table>
+<p>Whether the n-gram table goes to the SSD changes the memory requirement by more than 10GB.
+From that, per Mac memory configuration, here is my read. <strong>This is my inference from the official figures above</strong>, not something I measured.</p>
+<table>
+<thead>
+<tr>
+<th>Mac memory</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16GB</td>
+<td>Effectively out. The community claims it only works at 2-bit</td>
+</tr>
+<tr>
+<td>24GB</td>
+<td>Tight. Add the OS and apps to LM Studio’s 22GB minimum and only short contexts are realistic</td>
+</tr>
+<tr>
+<td>32GB</td>
+<td>Workable. Move the n-gram table to the SSD or use the LM Studio build</td>
+</tr>
+<tr>
+<td>48GB and up</td>
+<td>Comfortable</td>
+</tr>
+</tbody>
+</table>
+<p>For reference there are two measured reports.
+Simon Willison got about 84 tok/s on an M5 MacBook Pro,<sup><a href="#user-content-fn-simonw" id="user-content-fnref-simonw" data-footnote-ref="" aria-describedby="footnote-label">23</a></sup> and Raschka recorded peak RAM of 32.5GiB and about 55 tok/s at Q4_K_M on a DGX Spark.<sup><a href="#user-content-fn-raschka-qwen4" id="user-content-fnref-raschka-qwen4-4" data-footnote-ref="" aria-describedby="footnote-label">7</a></sup></p>
+<figure class="figure"><img alt="NVIDIA DGX Spark" title="An NVIDIA DGX Spark, the same model Raschka measured on · Daniel Lu, CC BY-SA 4.0 (Wikimedia Commons)" loading="lazy" decoding="async" fetchpriority="auto" width="1920" height="1185" src="/_astro/dgx-spark.FP-5S0v__mba2t.webp" ><figcaption>An NVIDIA DGX Spark, the same model Raschka measured on · Daniel Lu, CC BY-SA 4.0 (Wikimedia Commons)</figcaption></figure>
+<h3 id="62-commands-to-run-it">6.2 Commands to run it</h3>
+<p>These are as written on each official page.</p>
+<p><strong>llama.cpp</strong> (needs a build supporting <code>qwen4_moe</code>)<sup><a href="#user-content-fn-ggml" id="user-content-fnref-ggml-2" data-footnote-ref="" aria-describedby="footnote-label">20</a></sup></p>
+<div class="expressive-code"><figure class="frame is-terminal"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#6F42C1;--1:#B392F0">llama</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">serve</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">-hf</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M</span></div></div><div class="ec-line"><div class="code"><span style="--0:#616972;--1:#99A0A6"># Speed up generation with MTP</span></div></div><div class="ec-line"><div class="code"><span style="--0:#6F42C1;--1:#B392F0">llama</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">serve</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">-hf</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">--spec-type</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">draft-mtp</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">--spec-draft-n-max</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">3</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_Mllama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M --spec-type draft-mtp --spec-draft-n-max 3"><div></div></button></div></figure></div>
+<p><strong>Ollama</strong><sup><a href="#user-content-fn-ollama" id="user-content-fnref-ollama-2" data-footnote-ref="" aria-describedby="footnote-label">21</a></sup></p>
+<div class="expressive-code"><figure class="frame is-terminal"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#6F42C1;--1:#B392F0">ollama</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">run</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">qwen4</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="ollama run qwen4"><div></div></button></div></figure></div>
+<p><strong>MLX</strong> (text-only 4-bit, community conversion)<sup><a href="#user-content-fn-hf-blog" id="user-content-fnref-hf-blog-5" data-footnote-ref="" aria-describedby="footnote-label">4</a></sup></p>
+<div class="expressive-code"><figure class="frame is-terminal"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#6F42C1;--1:#B392F0">mlx_lm.generate</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">--model</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">mlx-community/Qwen4-35B-A3B-4bit-text</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">--prompt</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">"Explain sparse attention like I am 5"</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">--max-tokens</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">4096</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="mlx_lm.generate --model mlx-community/Qwen4-35B-A3B-4bit-text \  --prompt &#x22;Explain sparse attention like I am 5&#x22; \  --max-tokens 4096"><div></div></button></div></figure></div>
+<p>For <strong>LM Studio</strong>, search for <code>qwen/qwen4-35b-a3b</code> in the app and download it.</p>
+<h3 id="63-for-comparison-running-the-top-open-weight-model-yourself">6.3 For comparison: running the top open-weight model yourself</h3>
+<figure class="figure"><img alt="NVIDIA DGX B200" title="An NVIDIA DGX B200 with eight GPUs · Pokiiri, CC BY-SA 4.0 (Wikimedia Commons)" loading="lazy" decoding="async" fetchpriority="auto" width="1920" height="1948" src="/_astro/dgx-b200.DiEeyugp_16Yl1S.webp" ><figcaption>An NVIDIA DGX B200 with eight GPUs · Pokiiri, CC BY-SA 4.0 (Wikimedia Commons)</figcaption></figure>
+<p>Under the same “open weights,” Kimi K3.1 Pro is in a different class.
+The simplest configuration in vLLM’s official recipe is eight-way tensor parallel, that is, one B300 server.<sup><a href="#user-content-fn-vllm-kimi" id="user-content-fnref-vllm-kimi" data-footnote-ref="" aria-describedby="footnote-label">24</a></sup>
+At 2.8 trillion total parameters with 104B active, it is not a laptop-scale model.</p>
+<p><strong>For most developers, the “open” in the top open-weight model mostly means “you can also use it through another company’s API.”</strong>
+Open in the sense of running it on my own machine starts with small models like Qwen4-35B-A3B.</p>
+<h2 id="7-is-the-gap-closing-three-views">7. Is the gap closing? Three views</h2>
+<p>Experts split on this question.</p>
+<table>
+<thead>
+<tr>
+<th>View</th>
+<th>Who</th>
+<th>The line behind it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>It’s flat</td>
+<td>Sebastian Raschka (The Register, 4 Dec 2026)</td>
+<td>The gap “stayed more or less the same over the course of the year”<sup><a href="#user-content-fn-register" id="user-content-fnref-register-2" data-footnote-ref="" aria-describedby="footnote-label">11</a></sup></td>
+</tr>
+<tr>
+<td>It’s closing</td>
+<td>SemiAnalysis (21 Aug 2026)</td>
+<td>“with each generation, open-source models take half as long to catch up”<sup><a href="#user-content-fn-semianalysis" id="user-content-fnref-semianalysis" data-footnote-ref="" aria-describedby="footnote-label">25</a></sup></td>
+</tr>
+<tr>
+<td>It never led</td>
+<td>Tomasz Tunguz, Theory Ventures (20 Jul 2026)</td>
+<td>“Open-source models have never taken an open-water lead”<sup><a href="#user-content-fn-tunguz" id="user-content-fnref-tunguz" data-footnote-ref="" aria-describedby="footnote-label">26</a></sup></td>
+</tr>
+</tbody>
+</table>
+<p>The three don’t contradict each other.
+Catching up may be getting faster, but because the frontier keeps moving the interval stays similar, and open has not yet pulled ahead.
+In the same interview, Raschka added that “December/January are busy release months for the Chinese open models.” The graph may move again around the turn of the year.</p>
+<h2 id="8-what-i-think-as-a-developer">8. What I think as a developer</h2>
+<p>Personally I see this Qwen4 release as the point where the character of open weights changes.</p>
+<p>For a while the main appeal of open weights was the expectation that they would catch the frontier.
+Looking at Qwen4 and GLM-5.4, though, companies are moving toward keeping the top model on an API and publishing small, efficient ones.
+<strong>Open weights seem to be shifting from “the best performance” toward “performance you can control.”</strong></p>
+<p>Not having to send my data outside, being able to keep using it when pricing changes, being free to quantise and wire it up however I want.
+None of that shows up on a scoreboard, and from the seat of someone building a product it is worth a lot.</p>
+<p>On the other side, the hardest work still needs a frontier model.
+So the realistic answer isn’t one or the other; it is splitting by task.</p>
+<aside class="callout callout-tip">
+<p class="callout-title">A checklist for picking a model per task</p>
+<ul>
+<li>Does this task need the best performance, or enough performance?</li>
+<li>Is it fine to send this input to an outside API?</li>
+<li>Does it read the same context repeatedly? (If so, compare cached prices too)</li>
+<li>At my monthly volume, what do the output tokens cost?</li>
+<li>Does the licence restrict the use (an AUP) or require attribution?</li>
+<li>If I run it myself, is my machine’s memory comfortably larger than the model?</li>
+</ul>
+</aside>
+<p><strong>More useful than measuring the gap in months is asking whether my task needs those months.</strong></p>
+<h2 id="further-reading">Further reading</h2>
+<figure class="figure"><img alt="The cover of Build a Reasoning Model (From Scratch)" title="Cover of Build a Reasoning Model (From Scratch). Image via Manning" loading="lazy" decoding="async" fetchpriority="auto" width="360" height="451" src="/_astro/book-build-a-reasoning-model.BUHxCCJG_Z16l6iY.webp" ><figcaption>Cover of Build a Reasoning Model (From Scratch). Image via Manning</figcaption></figure>
+<ul>
+<li>Sebastian Raschka, <em>Build a Reasoning Model (From Scratch)</em>, Manning, June 2026. It implements reasoning techniques on top of a small Qwen3-based model, and an appendix builds the whole Qwen3 architecture from scratch.<sup><a href="#user-content-fn-book" id="user-content-fnref-book" data-footnote-ref="" aria-describedby="footnote-label">27</a></sup> If you want to follow the Qwen architecture in code, I recommend it.</li>
+<li>The Hugging Face blog’s Qwen4 introduction, which explains PLE, QSA and MTP with diagrams.<sup><a href="#user-content-fn-hf-blog" id="user-content-fnref-hf-blog-6" data-footnote-ref="" aria-describedby="footnote-label">4</a></sup></li>
+<li>Sebastian Raschka, “Good morning, Qwen4!”: architectural differences from the previous generation, with measurements.<sup><a href="#user-content-fn-raschka-qwen4" id="user-content-fnref-raschka-qwen4-5" data-footnote-ref="" aria-describedby="footnote-label">7</a></sup></li>
+<li>Sebastian Raschka’s LLM Architecture Gallery card for Qwen4-35B-A3B.<sup><a href="#user-content-fn-gallery" id="user-content-fnref-gallery" data-footnote-ref="" aria-describedby="footnote-label">28</a></sup></li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Alibaba Cloud, “Alibaba Unveils Qwen4-Max,” 16 Nov 2026</li>
+<li>Qwen, Qwen4-35B-A3B model card (Hugging Face)</li>
+<li>Hugging Face, “Qwen4” blog, 4 Dec 2026</li>
+<li>Sebastian Raschka, “How Far Behind Are Open-Weight Models?”, 3 Dec 2026</li>
+<li>Sebastian Raschka, “Good morning, Qwen4!”, 4 Dec 2026</li>
+<li>Artificial Analysis leaderboard, model pages and methodology docs (read 7 Dec 2026)</li>
+<li>Epoch AI, data insights on the open–closed gap (29 May 2026, 16 Oct 2026)</li>
+<li>The Register, interview with Raschka, 4 Dec 2026</li>
+<li>SemiAnalysis, “Are Open Models Catching Up?”, 21 Aug 2026</li>
+<li>Tomasz Tunguz, “Open Models Tack Toward the Frontier”, 20 Jul 2026</li>
+<li>Official price pages from Anthropic, Moonshot AI and Alibaba Cloud (read 7 Dec 2026)</li>
+<li>The LICENSE text of each model (Hugging Face)</li>
+</ul>
+<section data-footnotes="" class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2>
+<ol>
+<li id="user-content-fn-raschka-gap">
+<p><a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html" target="_blank" rel="noopener">Sebastian Raschka, How Far Behind Are Open-Weight Models?</a> (3 Dec 2026) <a href="#user-content-fnref-raschka-gap" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a> <a href="#user-content-fnref-raschka-gap-2" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩<sup>2</sup></a> <a href="#user-content-fnref-raschka-gap-3" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩<sup>3</sup></a></p>
+</li>
+<li id="user-content-fn-qwen-max">
+<p><a href="https://www.alibabacloud.com/press-room/alibaba-unveils-qwen4-max" target="_blank" rel="noopener">Alibaba Cloud, Alibaba Unveils Qwen4-Max</a> (16 Nov 2026) <a href="#user-content-fnref-qwen-max" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-qwen-card">
+<p><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">Hugging Face, Qwen/Qwen4-35B-A3B</a> <a href="#user-content-fnref-qwen-card" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a> <a href="#user-content-fnref-qwen-card-2" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩<sup>2</sup></a></p>
+</li>
+<li id="user-content-fn-hf-blog">
+<p><a href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener">Hugging Face, the Qwen4 blog post</a> (4 Dec 2026) <a href="#user-content-fnref-hf-blog" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a> <a href="#user-content-fnref-hf-blog-2" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩<sup>2</sup></a> <a href="#user-content-fnref-hf-blog-3" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩<sup>3</sup></a> <a href="#user-content-fnref-hf-blog-4" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩<sup>4</sup></a> <a href="#user-content-fnref-hf-blog-5" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩<sup>5</sup></a> <a href="#user-content-fnref-hf-blog-6" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩<sup>6</sup></a></p>
+</li>
+<li id="user-content-fn-transformers-doc">
+<p><code>docs/source/en/model_doc/qwen4.md</code> in the Hugging Face transformers repository (added 3 Dec 2026). It uses <code>Qwen/Qwen4-27B</code> as the example checkpoint. <a href="#user-content-fnref-transformers-doc" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-aa-glm54">
+<p><a href="https://artificialanalysis.ai/models/glm-5-4" target="_blank" rel="noopener">Artificial Analysis, GLM-5.4</a>, listed with closed weights. <a href="#user-content-fnref-aa-glm54" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-raschka-qwen4">
+<p><a href="https://sebastianraschka.com/blog/2026/good-morning-qwen4.html" target="_blank" rel="noopener">Sebastian Raschka, Good morning, Qwen4!</a> (4 Dec 2026) <a href="#user-content-fnref-raschka-qwen4" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a> <a href="#user-content-fnref-raschka-qwen4-2" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩<sup>2</sup></a> <a href="#user-content-fnref-raschka-qwen4-3" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩<sup>3</sup></a> <a href="#user-content-fnref-raschka-qwen4-4" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩<sup>4</sup></a> <a href="#user-content-fnref-raschka-qwen4-5" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩<sup>5</sup></a></p>
+</li>
+<li id="user-content-fn-aa-progress">
+<p><a href="https://artificialanalysis.ai/methodology/progress-index" target="_blank" rel="noopener">Artificial Analysis, Progress Index methodology</a> <a href="#user-content-fnref-aa-progress" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-epoch-gap">
+<p><a href="https://epoch.ai/data-insights/open-closed-eci-gap" target="_blank" rel="noopener">Epoch AI, open-closed ECI gap</a> (29 May 2026) <a href="#user-content-fnref-epoch-gap" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-epoch-cyber">
+<p><a href="https://epoch.ai/topics/open-models" target="_blank" rel="noopener">Epoch AI, Open models</a> (cyber capability gap, 16 Oct 2026) <a href="#user-content-fnref-epoch-cyber" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-register">
+<p><a href="https://www.theregister.com/a/5314471" target="_blank" rel="noopener">The Register, Thomas Claburn</a> (4 Dec 2026) <a href="#user-content-fnref-register" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a> <a href="#user-content-fnref-register-2" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩<sup>2</sup></a></p>
+</li>
+<li id="user-content-fn-aa-method">
+<p><a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking" target="_blank" rel="noopener">Artificial Analysis, Intelligence Benchmarking methodology</a> <a href="#user-content-fnref-aa-method" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-price-claude">
+<p><a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Claude API pricing</a> <a href="#user-content-fnref-price-claude" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-price-kimi">
+<p><a href="https://platform.kimi.ai/docs/pricing/chat" target="_blank" rel="noopener">Kimi API pricing</a> <a href="#user-content-fnref-price-kimi" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-price-qwen">
+<p><a href="https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b" target="_blank" rel="noopener">Alibaba Cloud Model Studio, qwen4-35b-a3b</a>, Singapore region. <a href="#user-content-fnref-price-qwen" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-lic-kimi">
+<p><a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/LICENSE" target="_blank" rel="noopener">Kimi K3.1 Pro LICENSE</a> §2–§4 <a href="#user-content-fnref-lic-kimi" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-lic-ergo">
+<p><a href="https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md" target="_blank" rel="noopener">Amazon Ergo LICENSE</a> §2–§4, Exhibit A (AUP, 1 Dec 2026) <a href="#user-content-fnref-lic-ergo" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-lic-glm">
+<p><a href="https://huggingface.co/zai-org/GLM-5.3/blob/main/LICENSE" target="_blank" rel="noopener">GLM-5.3 LICENSE</a> §2 <a href="#user-content-fnref-lic-glm" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-lmstudio">
+<p><a href="https://lmstudio.ai/models/qwen/qwen4-35b-a3b" target="_blank" rel="noopener">LM Studio, qwen/qwen4-35b-a3b</a> <a href="#user-content-fnref-lmstudio" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-ggml">
+<p><a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF" target="_blank" rel="noopener">ggml-org/Qwen4-35B-A3B-GGUF</a> <a href="#user-content-fnref-ggml" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a> <a href="#user-content-fnref-ggml-2" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩<sup>2</sup></a></p>
+</li>
+<li id="user-content-fn-ollama">
+<p><a href="https://ollama.com/library/qwen4" target="_blank" rel="noopener">Ollama, qwen4</a> <a href="#user-content-fnref-ollama" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a> <a href="#user-content-fnref-ollama-2" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩<sup>2</sup></a></p>
+</li>
+<li id="user-content-fn-unsloth">
+<p><a href="https://unsloth.ai/docs/models/qwen4" target="_blank" rel="noopener">Unsloth, Qwen4 docs</a> <a href="#user-content-fnref-unsloth" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-simonw">
+<p><a href="https://news.ycombinator.com/item?id=50756539" target="_blank" rel="noopener">Simon Willison, Hacker News comment</a> (4 Dec 2026) <a href="#user-content-fnref-simonw" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-vllm-kimi">
+<p><a href="https://recipes.vllm.ai/moonshotai/Kimi-K3.1-Pro.md" target="_blank" rel="noopener">vLLM recipe, Kimi K3.1 Pro</a> <a href="#user-content-fnref-vllm-kimi" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-semianalysis">
+<p><a href="https://newsletter.semianalysis.com/p/are-open-models-catching-up" target="_blank" rel="noopener">SemiAnalysis, Are Open Models Catching Up?</a> (21 Aug 2026; only the publicly visible portion of the paid post) <a href="#user-content-fnref-semianalysis" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-tunguz">
+<p><a href="https://tomtunguz.com/open-models-tack-toward-the-frontier/" target="_blank" rel="noopener">Tomasz Tunguz, Open Models Tack Toward the Frontier</a> (20 Jul 2026) <a href="#user-content-fnref-tunguz" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-book">
+<p><a href="https://www.manning.com/books/build-a-reasoning-model-from-scratch" target="_blank" rel="noopener">Manning, Build a Reasoning Model (From Scratch)</a>, <a href="https://www.sebastianraschka.com/blog/2026/build-a-reasoning-model-from-scratch-is-out.html" target="_blank" rel="noopener">the author’s release post</a> <a href="#user-content-fnref-book" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-gallery">
+<p><a href="https://sebastianraschka.com/llm-architecture-gallery/models/qwen4-35b-a3b/" target="_blank" rel="noopener">LLM Architecture Gallery, Qwen4-35B-A3B</a> <a href="#user-content-fnref-gallery" data-footnote-backref="" aria-label="Back to content" class="data-footnote-backref">↩</a></p>
+</li>
+</ol>
+</section> </div>  <div class="share-row" data-astro-cid-mlqvxohi> <button class="share" type="button" data-label="Share" data-copied="Link copied" data-astro-cid-mlqvxohi> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-mlqvxohi><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13" data-astro-cid-mlqvxohi></path></svg> <span data-astro-cid-mlqvxohi>Share</span> </button> </div>  </article> <section class="container related" data-astro-cid-mlqvxohi> <h2 data-astro-cid-mlqvxohi>More in Tech</h2> <ul data-astro-cid-mlqvxohi> <li data-astro-cid-mlqvxohi><a href="/en/posts/tech/ai-assistant-daily-report/" class="item has-thumb" data-astro-cid-cgmceoa6> <div class="body" data-astro-cid-cgmceoa6> <div class="chips" data-astro-cid-cgmceoa6> <span class="chip accent" data-astro-cid-cgmceoa6>Tech</span> <span class="chip" data-astro-cid-cgmceoa6>December 17, 2026</span>  </div> <h3 class="title" data-astro-cid-cgmceoa6>Two Months of AI Assistant Upheaval, From KakaoTalk Bots to Everyone&#39;s AI</h3> <p class="desc" data-astro-cid-cgmceoa6>Across November and December more than six AI assistants landed, along with KakaoTalk bots, Everyone&#39;s AI, Skydive, super apps, agent protocols, and payment-rail and cryptography news. Sorted into what I used myself and what I verified in the documentation, with what the upheaval made me think.</p> </div> <div class="thumb" data-astro-cid-cgmceoa6> <img src="/_astro/skydive-entry.4pu1lH4t_Z2sN95s.webp" srcset="/_astro/skydive-entry.4pu1lH4t_ZidNjQ.webp 96w, /_astro/skydive-entry.4pu1lH4t_LiGFa.webp 192w, /_astro/skydive-entry.4pu1lH4t_NmTMA.webp 228w, /_astro/skydive-entry.4pu1lH4t_1HCK5t.webp 456w" alt sizes="(max-width: 640px) 96px, 228px" data-astro-cid-cgmceoa6="true" loading="lazy" decoding="async" fetchpriority="auto" width="3840" height="2160"> </div> </a> </li><li data-astro-cid-mlqvxohi><a href="/en/posts/tech/truffle-dreaming/" class="item has-thumb" data-astro-cid-cgmceoa6> <div class="body" data-astro-cid-cgmceoa6> <div class="chips" data-astro-cid-cgmceoa6> <span class="chip accent" data-astro-cid-cgmceoa6>Tech</span> <span class="chip" data-astro-cid-cgmceoa6>December 8, 2026</span>  </div> <h3 class="title" data-astro-cid-cgmceoa6>Truffle Says It Learns You Every Night. I Read the Official Docs.</h3> <p class="desc" data-astro-cid-cgmceoa6>Deepshard says Truffle¹ trains an adapter on its own model from your day, every night. Working from the official journal, FAQ and privacy policy: what it learns, how, and what still is not verified.</p> </div> <div class="thumb" data-astro-cid-cgmceoa6> <img src="/_astro/truffle-bedroom.BvoHLkam_Z2cpVDp.webp" srcset="/_astro/truffle-bedroom.BvoHLkam_azDqO.webp 96w, /_astro/truffle-bedroom.BvoHLkam_4TEDX.webp 192w, /_astro/truffle-bedroom.BvoHLkam_1aFhke.webp 228w, /_astro/truffle-bedroom.BvoHLkam_Z6g3G2.webp 456w" alt sizes="(max-width: 640px) 96px, 228px" data-astro-cid-cgmceoa6="true" loading="lazy" decoding="async" fetchpriority="auto" width="1800" height="1309"> </div> </a> </li><li data-astro-cid-mlqvxohi><a href="/en/posts/tech/ai-agent-race/" class="item has-thumb" data-astro-cid-cgmceoa6> <div class="body" data-astro-cid-cgmceoa6> <div class="chips" data-astro-cid-cgmceoa6> <span class="chip accent" data-astro-cid-cgmceoa6>Tech</span> <span class="chip" data-astro-cid-cgmceoa6>December 7, 2026</span>  </div> <h3 class="title" data-astro-cid-cgmceoa6>The AI Assistant Race Pickle Set Off Is a Fight Over the Door</h3> <p class="desc" data-astro-cid-cgmceoa6>Two weeks after Pickle hit third in new installs in Korea, Korail, Coupang, Naver and Musinsa blocked outside AI agents. In the US, Amazon blocked Meta Muse. Who is closing which door, and which official route they open instead, from primary sources.</p> </div> <div class="thumb" data-astro-cid-cgmceoa6> <img src="/_astro/kakao-kanana-space.CFPztUOW_fFHel.webp" srcset="/_astro/kakao-kanana-space.CFPztUOW_Z1RnfRw.webp 96w, /_astro/kakao-kanana-space.CFPztUOW_2ublWt.webp 192w, /_astro/kakao-kanana-space.CFPztUOW_yCdt2.webp 228w, /_astro/kakao-kanana-space.CFPztUOW_197FY0.webp 456w" alt sizes="(max-width: 640px) 96px, 228px" data-astro-cid-cgmceoa6="true" loading="lazy" decoding="async" fetchpriority="auto" width="1600" height="1066"> </div> </a> </li> </ul> </section><dialog class="lightbox" aria-label="View image larger" data-astro-cid-gixpweiw> <img alt="" data-astro-cid-gixpweiw> <button type="button" aria-label="Close" data-astro-cid-gixpweiw>✕</button> </dialog> <script type="module">const e=document.querySelector("dialog.lightbox"),o=e?.querySelector("img");e&&o&&(document.querySelectorAll(".prose img").forEach(c=>{c.addEventListener("click",()=>{o.src=c.currentSrc||c.src,o.alt=c.alt,e.showModal()})}),e.addEventListener("click",()=>e.close()));</script>   </main> <footer class="footer" data-astro-cid-sz7xmlte> <div class="container" data-astro-cid-sz7xmlte> <nav class="cols" aria-label="Site links" data-astro-cid-sz7xmlte> <div class="col" data-astro-cid-sz7xmlte> <p class="col-title" data-astro-cid-sz7xmlte>Categories</p> <ul data-astro-cid-sz7xmlte> <li data-astro-cid-sz7xmlte><a href="/en/category/tech/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>Tech</a></li><li data-astro-cid-sz7xmlte><a href="/en/category/planning/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>Planning</a></li><li data-astro-cid-sz7xmlte><a href="/en/category/marketing/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>Marketing</a></li><li data-astro-cid-sz7xmlte><a href="/en/reading/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>Reading</a></li> </ul> </div><div class="col" data-astro-cid-sz7xmlte> <p class="col-title" data-astro-cid-sz7xmlte>Series</p> <ul data-astro-cid-sz7xmlte> <li data-astro-cid-sz7xmlte><a href="/en/series/design-myself/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>Designing Myself</a></li><li data-astro-cid-sz7xmlte><a href="/en/series/recipeu/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>Recipeu</a></li><li data-astro-cid-sz7xmlte><a href="/en/series/spring-boot-files/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>Spring Boot File Handling</a></li><li data-astro-cid-sz7xmlte><a href="/en/series/worship-ppt/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>Worship Slide Generator</a></li><li data-astro-cid-sz7xmlte><a href="/en/series/insights/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>Insights</a></li> </ul> </div><div class="col" data-astro-cid-sz7xmlte> <p class="col-title" data-astro-cid-sz7xmlte>Blog</p> <ul data-astro-cid-sz7xmlte> <li data-astro-cid-sz7xmlte><a href="/en/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>All posts</a></li><li data-astro-cid-sz7xmlte><a href="/en/about/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>About</a></li><li data-astro-cid-sz7xmlte><a href="/en/search/" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>Search</a></li> </ul> </div><div class="col" data-astro-cid-sz7xmlte> <p class="col-title" data-astro-cid-sz7xmlte>Social</p> <ul data-astro-cid-sz7xmlte> <li data-astro-cid-sz7xmlte><a href="https://www.instagram.com/greenit_/" target="_blank" rel="noopener" class="astro-sz7xmlte" data-astro-cid-sz7xmlte>Instagram @greenit_</a></li> </ul> </div> </nav> <div class="info" data-astro-cid-sz7xmlte> <p class="name" data-astro-cid-sz7xmlte>greenit</p> <p data-astro-cid-sz7xmlte>Notes on building software, planning products, and reaching people.</p> <p data-astro-cid-sz7xmlte>© 2026 greenit. All rights reserved.</p> <button class="theme" type="button" id="theme-toggle" data-astro-cid-sz7xmlte> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-sz7xmlte><circle cx="12" cy="12" r="9" data-astro-cid-sz7xmlte></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" data-astro-cid-sz7xmlte></path></svg> <span class="theme-label" data-light="Light mode" data-dark="Dark mode" data-astro-cid-sz7xmlte>Light mode</span> </button> </div> </div> </footer> <script type="module">const n=document.getElementById("theme-toggle"),t=n?.querySelector(".theme-label"),a=document.documentElement,c=()=>a.dataset.theme??(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),d=()=>{if(!t)return;const e=t;e.textContent=c()==="dark"?e.dataset.dark??"":e.dataset.light??""};d();n?.addEventListener("click",()=>{const e=c()==="dark"?"light":"dark";a.dataset.theme=e;try{localStorage.setItem("theme",e)}catch{}window.dispatchEvent(new CustomEvent("themechange",{detail:e}))});window.addEventListener("themechange",d);</script>  </body></html> <script type="module">const t=document.querySelector(".share");t?.addEventListener("click",async()=>{const e=t.querySelector("span");try{navigator.share?await navigator.share({title:document.title,url:location.href}):(await navigator.clipboard.writeText(location.href),e.textContent=t.dataset.copied??"",setTimeout(()=>e.textContent=t.dataset.label??"",1600))}catch{}});</script> 
