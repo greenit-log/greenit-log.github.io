@@ -1,0 +1,177 @@
+GPT-SoVITS GPU 설치 실험 메모
+
+레시퓨 작업 때 남긴 메모다. 작업 디렉터리, 외부 접속 설정, 중복 명령은 뺐다.
+프로젝트 리비전과 패키지 버전을 고정해 두지 않아서, 이 명령으로 같은 환경이 재현되는지는 확인하지 못했다.
+지금 설치한다면 아래 공식 문서를 기준으로 확인하자. 예전 huggingface-cli download는 지금의 hf download에 해당한다.
+
+프로젝트: https://raw.githubusercontent.com/RVC-Boss/GPT-SoVITS/main/README.md
+PyTorch: https://pytorch.org/get-started/previous-versions/
+Hugging Face CLI: https://huggingface.co/docs/huggingface_hub/en/guides/cli
+
+서버 환경 정보
+================================================================================
+- GPU: Tesla V100-SXM2-32GB
+- Driver Version: 535.161.08
+- CUDA Version: 12.2
+
+================================================================================
+설치 순서
+================================================================================
+
+[STEP 1] GPT-SoVITS 프로젝트 클론
+------------------------------------------------------------------------------
+공식 README가 있는 GPT-SoVITS 저장소를 복제해요.
+cd GPT-SoVITS
+
+
+[STEP 2] Python 가상환경 생성 및 활성화
+------------------------------------------------------------------------------
+# Python 버전 확인
+python3 --version
+
+# 가상환경 생성 (Python 3.10 권장)
+python3 -m venv venv
+
+# 가상환경 활성화
+source venv/bin/activate
+
+# pip 업그레이드
+pip install --upgrade pip
+
+
+[STEP 3] PyTorch GPU 버전 설치 (당시 사용한 cu121 배포 파일)
+------------------------------------------------------------------------------
+# 당시 사용한 PyTorch 배포 파일 경로
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+
+# 설치 확인
+python -c "import torch; print(f'PyTorch: {torch.__version__}'); print(f'CUDA available: {torch.cuda.is_available()}'); print(f'GPU: {torch.cuda.get_device_name(0) if torch.cuda.is_available() else None}')"
+
+
+[STEP 4] requirements.txt 수정
+------------------------------------------------------------------------------
+당시 사용한 requirements.txt에 아래 수정 사항을 적용했어요. 새 버전에는 그대로 적용하기 전에 파일과 공식 설치 절차를 확인하세요.
+
+수정 방법:
+nano requirements.txt
+
+수정 사항:
+1. "--no-binary=opencc" 라인 삭제 또는 주석처리
+2. "opencc" → "opencc-python-reimplemented" 로 교체
+3. onnxruntime 관련 조건부 설치 부분을 단순하게 변경:
+   - 기존: onnxruntime; platform_machine == "aarch64" or platform_machine == "arm64"
+   - 기존: onnxruntime-gpu; platform_machine == "x86_64" or platform_machine == "AMD64"
+   - 변경: onnxruntime-gpu
+
+# sed 명령으로 한번에 수정하기
+sed -i 's/^--no-binary=opencc/#--no-binary=opencc/' requirements.txt
+sed -i 's/^opencc$/opencc-python-reimplemented/' requirements.txt
+sed -i '/onnxruntime;/d' requirements.txt
+sed -i 's/onnxruntime-gpu;.*/onnxruntime-gpu/' requirements.txt
+
+
+[STEP 5] 의존성 설치
+------------------------------------------------------------------------------
+pip install -r requirements.txt
+
+# 혹시 추가로 필요한 패키지
+pip install faster-whisper  # ASR 기능 사용시
+
+
+[STEP 6] Pretrained 모델 다운로드
+------------------------------------------------------------------------------
+pip install 'huggingface_hub[cli]'
+
+# 1. Chinese RoBERTa 모델
+huggingface-cli download hfl/chinese-roberta-wwm-ext-large \
+  --local-dir GPT_SoVITS/pretrained_models/chinese-roberta-wwm-ext-large
+
+# 2. Chinese HuBERT 모델
+huggingface-cli download TencentGameMate/chinese-hubert-base \
+  --local-dir GPT_SoVITS/pretrained_models/chinese-hubert-base
+
+# 3. GPT-SoVITS 기본 모델들
+huggingface-cli download lj1995/GPT-SoVITS s2G488k.pth \
+  --local-dir GPT_SoVITS/pretrained_models/
+
+huggingface-cli download lj1995/GPT-SoVITS s2D488k.pth \
+  --local-dir GPT_SoVITS/pretrained_models/
+
+huggingface-cli download lj1995/GPT-SoVITS s1bert25hz-2kh-longer-epoch=68e-step=50232.ckpt \
+  --local-dir GPT_SoVITS/pretrained_models/
+
+huggingface-cli download lj1995/GPT-SoVITS s1v3.ckpt \
+  --local-dir GPT_SoVITS/pretrained_models/
+
+# 4. v2 모델
+mkdir -p GPT_SoVITS/pretrained_models/gsv-v2final-pretrained
+
+huggingface-cli download lj1995/GPT-SoVITS gsv-v2final-pretrained/s2G2333k.pth \
+  --local-dir GPT_SoVITS/pretrained_models/
+
+huggingface-cli download lj1995/GPT-SoVITS gsv-v2final-pretrained/s2D2333k.pth \
+  --local-dir GPT_SoVITS/pretrained_models/
+
+huggingface-cli download lj1995/GPT-SoVITS gsv-v2final-pretrained/s1bert25hz-5kh-longer-epoch=12-step=369668.ckpt \
+  --local-dir GPT_SoVITS/pretrained_models/
+
+# 5. SV 모델 (Speaker Verification)
+huggingface-cli download lj1995/GPT-SoVITS sv/pretrained_eres2netv2w24s4ep4.ckpt \
+  --local-dir GPT_SoVITS/pretrained_models/
+
+
+[STEP 7] WebUI 실행
+------------------------------------------------------------------------------
+# 일반 실행
+python webui.py
+
+# 백그라운드 실행 (SSH 세션 종료 후에도 유지)
+nohup python webui.py > webui.log 2>&1 &
+
+# 로컬 WebUI: http://127.0.0.1:9874
+
+
+================================================================================
+GPU 확인 명령어
+================================================================================
+
+# GPU 상태 확인
+nvidia-smi
+
+# PyTorch GPU 사용 확인
+python -c "import torch; print(torch.cuda.is_available())"
+
+# CUDA 버전 확인
+nvcc --version
+
+
+================================================================================
+문제 해결
+================================================================================
+
+[문제 1] CUDA out of memory
+------------------------------------------------------------------------------
+V100 32GB 메모리지만 큰 배치 사용시 발생 가능
+
+해결:
+- config.py에서 batch_size 줄이기
+- 동시에 다른 프로세스가 GPU 사용중인지 확인: nvidia-smi
+
+
+[문제 2] SSH 세션 종료시 프로세스 종료
+------------------------------------------------------------------------------
+해결:
+- nohup 사용하거나 tmux/screen 사용
+
+# tmux 사용 예시
+tmux new -s gpt-sovits
+python webui.py
+# Ctrl+B, D 로 분리
+# tmux attach -t gpt-sovits 로 재연결
+
+
+[문제 3] 모델 로드 실패
+------------------------------------------------------------------------------
+해결:
+- pretrained_models 폴더 내용 확인
+- 모델 재다운로드
